@@ -20,5 +20,11 @@
 
         public MatchStatus Status { get; set; } = MatchStatus.NotStarted;
         public string Stadium { get; set; } = string.Empty;   // Genelde ev sahibinin stadı
+
+
+        // Bu maçın olayları (bire-çok ilişkinin "çok" tarafı)
+        public List<MatchGoal> Goals { get; set; } = new();
+        public List<MatchCard> Cards { get; set; } = new();
+        public List<Substitution> Substitutions { get; set; } = new();
     }
 }
