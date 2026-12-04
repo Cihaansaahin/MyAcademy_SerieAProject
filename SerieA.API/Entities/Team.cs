@@ -1,4 +1,5 @@
-﻿namespace SerieA.API.Entities
+﻿using System.ComponentModel.DataAnnotations.Schema;  // [InverseProperty] buradan gelir
+namespace SerieA.API.Entities
 {
     // Bir futbol takımı. Veritabanında "Teams" tablosuna karşılık gelir.
     public class Team
@@ -13,5 +14,14 @@
 
         public string PrimaryColor { get; set; } = "#000000";    // Ana kulüp rengi
         public string SecondaryColor { get; set; } = "#FFFFFF";  // İkinci kulüp rengi
+
+
+        // Takımın ev sahibi olduğu maçlar  ->  Match.HomeTeam ile eşleşir
+        [InverseProperty(nameof(Match.HomeTeam))]
+        public List<Match> HomeMatches { get; set; } = new();
+
+        // Takımın deplasmanda olduğu maçlar  ->  Match.AwayTeam ile eşleşir
+        [InverseProperty(nameof(Match.AwayTeam))]
+        public List<Match> AwayMatches { get; set; } = new();
     }
 }
