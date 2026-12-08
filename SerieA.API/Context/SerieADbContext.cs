@@ -80,6 +80,7 @@ namespace SerieA.API.Context
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Team>().HasData(SeedData.Teams);
+            modelBuilder.Entity<Match>().HasData(SeedData.Matches);
         }
     }
 }

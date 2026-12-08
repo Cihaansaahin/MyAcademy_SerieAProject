@@ -62,6 +62,346 @@ namespace SerieA.API.Migrations
                     b.HasIndex("HomeTeamId");
 
                     b.ToTable("Matches");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AwayScore = 1,
+                            AwayTeamId = 10,
+                            HomeScore = 1,
+                            HomeTeamId = 18,
+                            MatchDate = new DateTime(2026, 10, 31, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Olimpico Grande Torino",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AwayScore = 2,
+                            AwayTeamId = 8,
+                            HomeScore = 1,
+                            HomeTeamId = 16,
+                            MatchDate = new DateTime(2026, 10, 31, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Olimpico",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AwayScore = 0,
+                            AwayTeamId = 1,
+                            HomeScore = 2,
+                            HomeTeamId = 14,
+                            MatchDate = new DateTime(2026, 10, 31, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Diego Armando Maradona",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AwayScore = 2,
+                            AwayTeamId = 9,
+                            HomeScore = 0,
+                            HomeTeamId = 5,
+                            MatchDate = new DateTime(2026, 11, 1, 12, 30, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Artemio Franchi",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AwayScore = 3,
+                            AwayTeamId = 12,
+                            HomeScore = 1,
+                            HomeTeamId = 2,
+                            MatchDate = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Renato Dall'Ara",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AwayScore = 1,
+                            AwayTeamId = 4,
+                            HomeScore = 0,
+                            HomeTeamId = 7,
+                            MatchDate = new DateTime(2026, 11, 1, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Luigi Ferraris",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AwayScore = 2,
+                            AwayTeamId = 19,
+                            HomeScore = 2,
+                            HomeTeamId = 15,
+                            MatchDate = new DateTime(2026, 11, 1, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Ennio Tardini",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AwayScore = 0,
+                            AwayTeamId = 11,
+                            HomeScore = 1,
+                            HomeTeamId = 3,
+                            MatchDate = new DateTime(2026, 11, 1, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Unipol Domus",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 9,
+                            AwayScore = 1,
+                            AwayTeamId = 6,
+                            HomeScore = 1,
+                            HomeTeamId = 13,
+                            MatchDate = new DateTime(2026, 11, 2, 18, 30, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "U-Power Stadium",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 10,
+                            AwayScore = 2,
+                            AwayTeamId = 17,
+                            HomeScore = 1,
+                            HomeTeamId = 20,
+                            MatchDate = new DateTime(2026, 11, 2, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Pier Luigi Penzo",
+                            Status = 2,
+                            Week = 11
+                        },
+                        new
+                        {
+                            Id = 11,
+                            AwayScore = 1,
+                            AwayTeamId = 10,
+                            HomeScore = 3,
+                            HomeTeamId = 1,
+                            MatchDate = new DateTime(2026, 11, 7, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Gewiss Stadium",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 12,
+                            AwayScore = 1,
+                            AwayTeamId = 14,
+                            HomeScore = 1,
+                            HomeTeamId = 9,
+                            MatchDate = new DateTime(2026, 11, 7, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Allianz Stadium",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 13,
+                            AwayScore = 1,
+                            AwayTeamId = 16,
+                            HomeScore = 2,
+                            HomeTeamId = 12,
+                            MatchDate = new DateTime(2026, 11, 7, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "San Siro",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 14,
+                            AwayScore = 1,
+                            AwayTeamId = 5,
+                            HomeScore = 2,
+                            HomeTeamId = 8,
+                            MatchDate = new DateTime(2026, 11, 8, 12, 30, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "San Siro",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 15,
+                            AwayScore = 0,
+                            AwayTeamId = 2,
+                            HomeScore = 1,
+                            HomeTeamId = 18,
+                            MatchDate = new DateTime(2026, 11, 8, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Olimpico Grande Torino",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 16,
+                            AwayScore = 0,
+                            AwayTeamId = 15,
+                            HomeScore = 2,
+                            HomeTeamId = 4,
+                            MatchDate = new DateTime(2026, 11, 8, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Giuseppe Sinigaglia",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 17,
+                            AwayScore = 1,
+                            AwayTeamId = 7,
+                            HomeScore = 1,
+                            HomeTeamId = 19,
+                            MatchDate = new DateTime(2026, 11, 8, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Bluenergy Stadium",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 18,
+                            AwayScore = 1,
+                            AwayTeamId = 3,
+                            HomeScore = 0,
+                            HomeTeamId = 17,
+                            MatchDate = new DateTime(2026, 11, 9, 18, 30, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Mapei Stadium",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 19,
+                            AwayTeamId = 13,
+                            HomeTeamId = 11,
+                            MatchDate = new DateTime(2026, 11, 9, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Via del Mare",
+                            Status = 3,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 20,
+                            AwayScore = 1,
+                            AwayTeamId = 20,
+                            HomeScore = 2,
+                            HomeTeamId = 6,
+                            MatchDate = new DateTime(2026, 11, 9, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Benito Stirpe",
+                            Status = 2,
+                            Week = 12
+                        },
+                        new
+                        {
+                            Id = 21,
+                            AwayTeamId = 4,
+                            HomeTeamId = 16,
+                            MatchDate = new DateTime(2026, 11, 14, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Olimpico",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 22,
+                            AwayTeamId = 12,
+                            HomeTeamId = 14,
+                            MatchDate = new DateTime(2026, 11, 14, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Diego Armando Maradona",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 23,
+                            AwayTeamId = 9,
+                            HomeTeamId = 8,
+                            MatchDate = new DateTime(2026, 11, 14, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "San Siro",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 24,
+                            AwayTeamId = 2,
+                            HomeTeamId = 10,
+                            MatchDate = new DateTime(2026, 11, 15, 12, 30, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Olimpico",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 25,
+                            AwayTeamId = 1,
+                            HomeTeamId = 5,
+                            MatchDate = new DateTime(2026, 11, 15, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Artemio Franchi",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 26,
+                            AwayTeamId = 18,
+                            HomeTeamId = 7,
+                            MatchDate = new DateTime(2026, 11, 15, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Luigi Ferraris",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 27,
+                            AwayTeamId = 19,
+                            HomeTeamId = 3,
+                            MatchDate = new DateTime(2026, 11, 15, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Unipol Domus",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 28,
+                            AwayTeamId = 11,
+                            HomeTeamId = 15,
+                            MatchDate = new DateTime(2026, 11, 15, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Ennio Tardini",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 29,
+                            AwayTeamId = 13,
+                            HomeTeamId = 20,
+                            MatchDate = new DateTime(2026, 11, 16, 18, 30, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Stadio Pier Luigi Penzo",
+                            Status = 0,
+                            Week = 13
+                        },
+                        new
+                        {
+                            Id = 30,
+                            AwayTeamId = 6,
+                            HomeTeamId = 17,
+                            MatchDate = new DateTime(2026, 11, 16, 20, 45, 0, 0, DateTimeKind.Unspecified),
+                            Stadium = "Mapei Stadium",
+                            Status = 0,
+                            Week = 13
+                        });
                 });
 
             modelBuilder.Entity("SerieA.API.Entities.MatchCard", b =>
