@@ -23,6 +23,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+        options.SwaggerEndpoint("/openapi/v1.json", "SerieA API v1"));   // Ekran: /swagger
 }
 
 app.UseHttpsRedirection();
