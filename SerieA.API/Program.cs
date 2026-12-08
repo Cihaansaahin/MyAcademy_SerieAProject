@@ -1,4 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using SerieA.API.Context;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// appsettings.json'dan bağlantı adresini oku; bulunamazsa açık bir hata ver
+var connectionString = builder.Configuration.GetConnectionString("SerieADb")
+    ?? throw new InvalidOperationException("'SerieADb' connection string bulunamadı.");
+
+// DbContext'i uygulamaya tanıt: SQL Server kullanacak
+builder.Services.AddDbContext<SerieADbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 // Add services to the container.
 
