@@ -78,6 +78,8 @@ namespace SerieA.API.Context
                 .WithMany()
                 .HasForeignKey(s => s.TeamId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Team>().HasData(SeedData.Teams);
         }
     }
 }

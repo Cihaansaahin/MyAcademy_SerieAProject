@@ -211,6 +211,208 @@ namespace SerieA.API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Teams");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            City = "Bergamo",
+                            Name = "Atalanta",
+                            PrimaryColor = "#1E6FB8",
+                            SecondaryColor = "#111111",
+                            ShortName = "ATA",
+                            Stadium = "Gewiss Stadium"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            City = "Bologna",
+                            Name = "Bologna",
+                            PrimaryColor = "#1A2F5A",
+                            SecondaryColor = "#A21C26",
+                            ShortName = "BOL",
+                            Stadium = "Stadio Renato Dall'Ara"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            City = "Cagliari",
+                            Name = "Cagliari",
+                            PrimaryColor = "#A5162B",
+                            SecondaryColor = "#0E2A56",
+                            ShortName = "CAG",
+                            Stadium = "Unipol Domus"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            City = "Como",
+                            Name = "Como",
+                            PrimaryColor = "#0B3E91",
+                            SecondaryColor = "#FFFFFF",
+                            ShortName = "COM",
+                            Stadium = "Stadio Giuseppe Sinigaglia"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            City = "Firenze",
+                            Name = "Fiorentina",
+                            PrimaryColor = "#5B2A86",
+                            SecondaryColor = "#FFFFFF",
+                            ShortName = "FIO",
+                            Stadium = "Stadio Artemio Franchi"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            City = "Frosinone",
+                            Name = "Frosinone",
+                            PrimaryColor = "#1C4E9A",
+                            SecondaryColor = "#FFD200",
+                            ShortName = "FRO",
+                            Stadium = "Stadio Benito Stirpe"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            City = "Genova",
+                            Name = "Genoa",
+                            PrimaryColor = "#A2172E",
+                            SecondaryColor = "#002B5C",
+                            ShortName = "GEN",
+                            Stadium = "Stadio Luigi Ferraris"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            City = "Milano",
+                            Name = "Inter",
+                            PrimaryColor = "#0A4FA8",
+                            SecondaryColor = "#101418",
+                            ShortName = "INT",
+                            Stadium = "San Siro"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            City = "Torino",
+                            Name = "Juventus",
+                            PrimaryColor = "#16181D",
+                            SecondaryColor = "#E8E8E8",
+                            ShortName = "JUV",
+                            Stadium = "Allianz Stadium"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            City = "Roma",
+                            Name = "Lazio",
+                            PrimaryColor = "#8FD3F4",
+                            SecondaryColor = "#FFFFFF",
+                            ShortName = "LAZ",
+                            Stadium = "Stadio Olimpico"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            City = "Lecce",
+                            Name = "Lecce",
+                            PrimaryColor = "#F6D000",
+                            SecondaryColor = "#D21F26",
+                            ShortName = "LEC",
+                            Stadium = "Stadio Via del Mare"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            City = "Milano",
+                            Name = "Milan",
+                            PrimaryColor = "#C8141E",
+                            SecondaryColor = "#111111",
+                            ShortName = "MIL",
+                            Stadium = "San Siro"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            City = "Monza",
+                            Name = "Monza",
+                            PrimaryColor = "#D2122E",
+                            SecondaryColor = "#FFFFFF",
+                            ShortName = "MON",
+                            Stadium = "U-Power Stadium"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            City = "Napoli",
+                            Name = "Napoli",
+                            PrimaryColor = "#1E9BD7",
+                            SecondaryColor = "#0C3C78",
+                            ShortName = "NAP",
+                            Stadium = "Stadio Diego Armando Maradona"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            City = "Parma",
+                            Name = "Parma",
+                            PrimaryColor = "#FFD200",
+                            SecondaryColor = "#1D3E8A",
+                            ShortName = "PAR",
+                            Stadium = "Stadio Ennio Tardini"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            City = "Roma",
+                            Name = "Roma",
+                            PrimaryColor = "#8E1F2F",
+                            SecondaryColor = "#F0B323",
+                            ShortName = "ROM",
+                            Stadium = "Stadio Olimpico"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            City = "Reggio Emilia",
+                            Name = "Sassuolo",
+                            PrimaryColor = "#00A651",
+                            SecondaryColor = "#111111",
+                            ShortName = "SAS",
+                            Stadium = "Mapei Stadium"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            City = "Torino",
+                            Name = "Torino",
+                            PrimaryColor = "#7E1B1B",
+                            SecondaryColor = "#E9D9B0",
+                            ShortName = "TOR",
+                            Stadium = "Stadio Olimpico Grande Torino"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            City = "Udine",
+                            Name = "Udinese",
+                            PrimaryColor = "#26282C",
+                            SecondaryColor = "#FFFFFF",
+                            ShortName = "UDI",
+                            Stadium = "Bluenergy Stadium"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            City = "Venezia",
+                            Name = "Venezia",
+                            PrimaryColor = "#141414",
+                            SecondaryColor = "#F06A1A",
+                            ShortName = "VEN",
+                            Stadium = "Stadio Pier Luigi Penzo"
+                        });
                 });
 
             modelBuilder.Entity("SerieA.API.Entities.Match", b =>
