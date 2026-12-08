@@ -81,6 +81,9 @@ namespace SerieA.API.Context
 
             modelBuilder.Entity<Team>().HasData(SeedData.Teams);
             modelBuilder.Entity<Match>().HasData(SeedData.Matches);
+            modelBuilder.Entity<MatchGoal>().HasData(SeedData.MatchGoals);
+            modelBuilder.Entity<MatchCard>().HasData(SeedData.MatchCards);
+            modelBuilder.Entity<Substitution>().HasData(SeedData.Substitutions);
         }
     }
 }

@@ -438,6 +438,117 @@ namespace SerieA.API.Migrations
                     b.HasIndex("TeamId");
 
                     b.ToTable("MatchCards");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CardType = 0,
+                            MatchId = 13,
+                            Minute = 27,
+                            PlayerName = "Paulo Dybala",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CardType = 0,
+                            MatchId = 13,
+                            Minute = 54,
+                            PlayerName = "Bryan Cristante",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CardType = 0,
+                            MatchId = 13,
+                            Minute = 67,
+                            PlayerName = "Fikayo Tomori",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CardType = 0,
+                            MatchId = 13,
+                            Minute = 74,
+                            PlayerName = "Gianluca Mancini",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CardType = 0,
+                            MatchId = 13,
+                            Minute = 83,
+                            PlayerName = "Theo Hernández",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CardType = 1,
+                            ExtraMinute = 2,
+                            MatchId = 13,
+                            Minute = 90,
+                            PlayerName = "Diego Llorente",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CardType = 0,
+                            MatchId = 2,
+                            Minute = 34,
+                            PlayerName = "Gianluca Mancini",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CardType = 0,
+                            MatchId = 2,
+                            Minute = 58,
+                            PlayerName = "Nicolò Barella",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CardType = 0,
+                            MatchId = 2,
+                            Minute = 80,
+                            PlayerName = "Bryan Cristante",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CardType = 0,
+                            MatchId = 14,
+                            Minute = 30,
+                            PlayerName = "Luca Ranieri",
+                            TeamId = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CardType = 0,
+                            MatchId = 14,
+                            Minute = 61,
+                            PlayerName = "Alessandro Bastoni",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CardType = 0,
+                            MatchId = 14,
+                            Minute = 88,
+                            PlayerName = "Rolando Mandragora",
+                            TeamId = 5
+                        });
                 });
 
             modelBuilder.Entity("SerieA.API.Entities.MatchGoal", b =>
@@ -474,6 +585,89 @@ namespace SerieA.API.Migrations
                     b.HasIndex("TeamId");
 
                     b.ToTable("MatchGoals");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AssistPlayerName = "Theo Hernández",
+                            MatchId = 13,
+                            Minute = 14,
+                            PlayerName = "Rafael Leão",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AssistPlayerName = "Rafael Leão",
+                            MatchId = 13,
+                            Minute = 41,
+                            PlayerName = "Olivier Giroud",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AssistPlayerName = "Lorenzo Pellegrini",
+                            MatchId = 13,
+                            Minute = 72,
+                            PlayerName = "Tammy Abraham",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AssistPlayerName = "Nicolò Barella",
+                            MatchId = 2,
+                            Minute = 23,
+                            PlayerName = "Lautaro Martínez",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AssistPlayerName = "Lorenzo Pellegrini",
+                            MatchId = 2,
+                            Minute = 51,
+                            PlayerName = "Paulo Dybala",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 6,
+                            AssistPlayerName = "Federico Dimarco",
+                            MatchId = 2,
+                            Minute = 67,
+                            PlayerName = "Marcus Thuram",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 7,
+                            AssistPlayerName = "Hakan Çalhanoğlu",
+                            MatchId = 14,
+                            Minute = 9,
+                            PlayerName = "Lautaro Martínez",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 8,
+                            AssistPlayerName = "Albert Gudmundsson",
+                            MatchId = 14,
+                            Minute = 55,
+                            PlayerName = "Moise Kean",
+                            TeamId = 5
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ExtraMinute = 1,
+                            MatchId = 14,
+                            Minute = 90,
+                            PlayerName = "Hakan Çalhanoğlu",
+                            TeamId = 8
+                        });
                 });
 
             modelBuilder.Entity("SerieA.API.Entities.Substitution", b =>
@@ -511,6 +705,107 @@ namespace SerieA.API.Migrations
                     b.HasIndex("TeamId");
 
                     b.ToTable("Substitutions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            MatchId = 13,
+                            Minute = 58,
+                            PlayerIn = "Lorenzo Pellegrini",
+                            PlayerOut = "Stephan El Shaarawy",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 2,
+                            MatchId = 13,
+                            Minute = 64,
+                            PlayerIn = "Christian Pulisic",
+                            PlayerOut = "Samuel Chukwueze",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 3,
+                            MatchId = 13,
+                            Minute = 78,
+                            PlayerIn = "Yunus Musah",
+                            PlayerOut = "Ruben Loftus-Cheek",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 4,
+                            MatchId = 13,
+                            Minute = 79,
+                            PlayerIn = "Andrea Belotti",
+                            PlayerOut = "Tammy Abraham",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 5,
+                            MatchId = 13,
+                            Minute = 88,
+                            PlayerIn = "Noah Okafor",
+                            PlayerOut = "Rafael Leão",
+                            TeamId = 12
+                        },
+                        new
+                        {
+                            Id = 6,
+                            MatchId = 2,
+                            Minute = 62,
+                            PlayerIn = "Andrea Belotti",
+                            PlayerOut = "Tammy Abraham",
+                            TeamId = 16
+                        },
+                        new
+                        {
+                            Id = 7,
+                            MatchId = 2,
+                            Minute = 70,
+                            PlayerIn = "Davide Frattesi",
+                            PlayerOut = "Henrikh Mkhitaryan",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 8,
+                            MatchId = 2,
+                            Minute = 85,
+                            PlayerIn = "Marko Arnautović",
+                            PlayerOut = "Marcus Thuram",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            MatchId = 14,
+                            Minute = 70,
+                            PlayerIn = "Lucas Beltrán",
+                            PlayerOut = "Albert Gudmundsson",
+                            TeamId = 5
+                        },
+                        new
+                        {
+                            Id = 10,
+                            MatchId = 14,
+                            Minute = 75,
+                            PlayerIn = "Davide Frattesi",
+                            PlayerOut = "Nicolò Barella",
+                            TeamId = 8
+                        },
+                        new
+                        {
+                            Id = 11,
+                            MatchId = 14,
+                            Minute = 80,
+                            PlayerIn = "Mehdi Taremi",
+                            PlayerOut = "Marcus Thuram",
+                            TeamId = 8
+                        });
                 });
 
             modelBuilder.Entity("SerieA.API.Entities.Team", b =>

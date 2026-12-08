@@ -29,7 +29,7 @@ namespace SerieA.API.Context
        };
 
         public static readonly Match[] Matches =
-    {
+     {
         // ---------- 11. Hafta (tamamlandı) ----------
         new Match { Id = 1,  Week = 11, MatchDate = new DateTime(2026, 10, 31, 15, 0, 0),  HomeTeamId = 18, AwayTeamId = 10, HomeScore = 1, AwayScore = 1, Status = MatchStatus.Finished, Stadium = "Stadio Olimpico Grande Torino" }, // Torino - Lazio
         new Match { Id = 2,  Week = 11, MatchDate = new DateTime(2026, 10, 31, 18, 0, 0),  HomeTeamId = 16, AwayTeamId = 8,  HomeScore = 1, AwayScore = 2, Status = MatchStatus.Finished, Stadium = "Stadio Olimpico" },               // Roma - Inter
@@ -65,6 +65,67 @@ namespace SerieA.API.Context
         new Match { Id = 28, Week = 13, MatchDate = new DateTime(2026, 11, 15, 20, 45, 0), HomeTeamId = 15, AwayTeamId = 11, HomeScore = null, AwayScore = null, Status = MatchStatus.NotStarted, Stadium = "Stadio Ennio Tardini" },          // Parma - Lecce
         new Match { Id = 29, Week = 13, MatchDate = new DateTime(2026, 11, 16, 18, 30, 0), HomeTeamId = 20, AwayTeamId = 13, HomeScore = null, AwayScore = null, Status = MatchStatus.NotStarted, Stadium = "Stadio Pier Luigi Penzo" },       // Venezia - Monza
         new Match { Id = 30, Week = 13, MatchDate = new DateTime(2026, 11, 16, 20, 45, 0), HomeTeamId = 17, AwayTeamId = 6,  HomeScore = null, AwayScore = null, Status = MatchStatus.NotStarted, Stadium = "Mapei Stadium" }                  // Sassuolo - Frosinone
-    };
+     };
+
+
+
+        public static readonly MatchGoal[] MatchGoals =
+      {
+        // Maç 13 - Milan 2-1 Roma
+        new MatchGoal { Id = 1, MatchId = 13, TeamId = 12, PlayerName = "Rafael Leão",    AssistPlayerName = "Theo Hernández",    Minute = 14 },
+        new MatchGoal { Id = 2, MatchId = 13, TeamId = 12, PlayerName = "Olivier Giroud", AssistPlayerName = "Rafael Leão",       Minute = 41 },
+        new MatchGoal { Id = 3, MatchId = 13, TeamId = 16, PlayerName = "Tammy Abraham",  AssistPlayerName = "Lorenzo Pellegrini", Minute = 72 },
+
+        // Maç 2 - Roma 1-2 Inter
+        new MatchGoal { Id = 4, MatchId = 2, TeamId = 8,  PlayerName = "Lautaro Martínez", AssistPlayerName = "Nicolò Barella",   Minute = 23 },
+        new MatchGoal { Id = 5, MatchId = 2, TeamId = 16, PlayerName = "Paulo Dybala",     AssistPlayerName = "Lorenzo Pellegrini", Minute = 51 },
+        new MatchGoal { Id = 6, MatchId = 2, TeamId = 8,  PlayerName = "Marcus Thuram",    AssistPlayerName = "Federico Dimarco", Minute = 67 },
+
+        // Maç 14 - Inter 2-1 Fiorentina
+        new MatchGoal { Id = 7, MatchId = 14, TeamId = 8, PlayerName = "Lautaro Martínez", AssistPlayerName = "Hakan Çalhanoğlu", Minute = 9 },
+        new MatchGoal { Id = 8, MatchId = 14, TeamId = 5, PlayerName = "Moise Kean",       AssistPlayerName = "Albert Gudmundsson", Minute = 55 },
+        new MatchGoal { Id = 9, MatchId = 14, TeamId = 8, PlayerName = "Hakan Çalhanoğlu", Minute = 90, ExtraMinute = 1 }   // penaltı, asist yok
+      };
+
+        public static readonly MatchCard[] MatchCards =
+        {
+        // Maç 13 - Milan 2-1 Roma
+        new MatchCard { Id = 1, MatchId = 13, TeamId = 16, PlayerName = "Paulo Dybala",     CardType = CardType.Yellow, Minute = 27 },
+        new MatchCard { Id = 2, MatchId = 13, TeamId = 16, PlayerName = "Bryan Cristante",  CardType = CardType.Yellow, Minute = 54 },
+        new MatchCard { Id = 3, MatchId = 13, TeamId = 12, PlayerName = "Fikayo Tomori",    CardType = CardType.Yellow, Minute = 67 },
+        new MatchCard { Id = 4, MatchId = 13, TeamId = 16, PlayerName = "Gianluca Mancini", CardType = CardType.Yellow, Minute = 74 },
+        new MatchCard { Id = 5, MatchId = 13, TeamId = 12, PlayerName = "Theo Hernández",   CardType = CardType.Yellow, Minute = 83 },
+        new MatchCard { Id = 6, MatchId = 13, TeamId = 16, PlayerName = "Diego Llorente",   CardType = CardType.Red,    Minute = 90, ExtraMinute = 2 },
+
+        // Maç 2 - Roma 1-2 Inter
+        new MatchCard { Id = 7, MatchId = 2, TeamId = 16, PlayerName = "Gianluca Mancini", CardType = CardType.Yellow, Minute = 34 },
+        new MatchCard { Id = 8, MatchId = 2, TeamId = 8,  PlayerName = "Nicolò Barella",   CardType = CardType.Yellow, Minute = 58 },
+        new MatchCard { Id = 9, MatchId = 2, TeamId = 16, PlayerName = "Bryan Cristante",  CardType = CardType.Yellow, Minute = 80 },
+
+        // Maç 14 - Inter 2-1 Fiorentina
+        new MatchCard { Id = 10, MatchId = 14, TeamId = 5, PlayerName = "Luca Ranieri",       CardType = CardType.Yellow, Minute = 30 },
+        new MatchCard { Id = 11, MatchId = 14, TeamId = 8, PlayerName = "Alessandro Bastoni", CardType = CardType.Yellow, Minute = 61 },
+        new MatchCard { Id = 12, MatchId = 14, TeamId = 5, PlayerName = "Rolando Mandragora", CardType = CardType.Yellow, Minute = 88 }
+        };
+
+        public static readonly Substitution[] Substitutions =
+        {
+        // Maç 13 - Milan 2-1 Roma
+        new Substitution { Id = 1, MatchId = 13, TeamId = 16, PlayerIn = "Lorenzo Pellegrini", PlayerOut = "Stephan El Shaarawy", Minute = 58 },
+        new Substitution { Id = 2, MatchId = 13, TeamId = 12, PlayerIn = "Christian Pulisic",  PlayerOut = "Samuel Chukwueze",    Minute = 64 },
+        new Substitution { Id = 3, MatchId = 13, TeamId = 12, PlayerIn = "Yunus Musah",        PlayerOut = "Ruben Loftus-Cheek",  Minute = 78 },
+        new Substitution { Id = 4, MatchId = 13, TeamId = 16, PlayerIn = "Andrea Belotti",     PlayerOut = "Tammy Abraham",       Minute = 79 },
+        new Substitution { Id = 5, MatchId = 13, TeamId = 12, PlayerIn = "Noah Okafor",        PlayerOut = "Rafael Leão",         Minute = 88 },
+
+        // Maç 2 - Roma 1-2 Inter
+        new Substitution { Id = 6, MatchId = 2, TeamId = 16, PlayerIn = "Andrea Belotti",       PlayerOut = "Tammy Abraham",       Minute = 62 },
+        new Substitution { Id = 7, MatchId = 2, TeamId = 8,  PlayerIn = "Davide Frattesi",      PlayerOut = "Henrikh Mkhitaryan",  Minute = 70 },
+        new Substitution { Id = 8, MatchId = 2, TeamId = 8,  PlayerIn = "Marko Arnautović",     PlayerOut = "Marcus Thuram",       Minute = 85 },
+
+        // Maç 14 - Inter 2-1 Fiorentina
+        new Substitution { Id = 9,  MatchId = 14, TeamId = 5, PlayerIn = "Lucas Beltrán",   PlayerOut = "Albert Gudmundsson", Minute = 70 },
+        new Substitution { Id = 10, MatchId = 14, TeamId = 8, PlayerIn = "Davide Frattesi", PlayerOut = "Nicolò Barella",     Minute = 75 },
+        new Substitution { Id = 11, MatchId = 14, TeamId = 8, PlayerIn = "Mehdi Taremi",    PlayerOut = "Marcus Thuram",      Minute = 80 }
+        };
     }
 }
