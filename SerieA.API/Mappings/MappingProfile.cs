@@ -8,6 +8,8 @@ namespace SerieA.API.Mappings
         public MappingProfile()
         {
             CreateMap<Team, ResultTeamDto>();
+            CreateMap<CreateTeamDto, Team>(MemberList.Source);
+            CreateMap<UpdateTeamDto, Team>(MemberList.Source);
         }
     }
 }
