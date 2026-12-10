@@ -1,50 +1,31 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using SerieA.API.Context;
 using SerieA.API.DTOs;
-using SerieA.API.DTOs.Mappings;
-using Microsoft.EntityFrameworkCore;
 
-namespace SerieA.API.Controllers
+namespace SerieA.API.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class TeamsController(SerieADbContext context, IMapper mapper) : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class TeamsController : ControllerBase
+    // GET /api/teams
+    [HttpGet]
+    public async Task<ActionResult<List<TeamDto>>> GetAll() =>
+        await context.Teams
+            .OrderBy(t => t.Name)
+            .ProjectTo<TeamDto>(mapper.ConfigurationProvider)
+            .ToListAsync();
+
+    // GET /api/teams/8  -> yoksa 404
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<TeamDto>> GetById(int id)
     {
-        private readonly SerieADbContext _context;
-         
-        public  TeamsController(SerieADbContext context)
-        {
-            _context = context;
-        }
-
-
-        // GET: /api/teams
-        // Tüm takımları ada göre sıralı döndürür.
-        [HttpGet]
-        public async Task<ActionResult<List<TeamDto>>> GetAll()
-        {
-            var teams = await _context.Teams
-                .OrderBy(t => t.Name)
-                .Select(t => t.ToDto())
-                .ToListAsync();
-
-            return Ok(teams);
-        }
-
-
-        // GET: /api/teams/8
-        // Tek bir takımı döndürür; yoksa 404.
-        [HttpGet("{id:int}")]
-        public async Task<ActionResult<TeamDto>> GetById(int id)
-        {
-            var team = await _context.Teams.FirstOrDefaultAsync(t => t.Id == id);
-
-            if (team is null)
-            {
-                return NotFound(new { message = $"{id} numaralı takım bulunamadı." });
-            }
-
-            return Ok(team.ToDto());
-        }
+        var team = await context.Teams.FindAsync(id);
+        return team is null
+            ? NotFound(new { message = $"{id} numaralı takım bulunamadı." })
+            : mapper.Map<TeamDto>(team);
     }
 }

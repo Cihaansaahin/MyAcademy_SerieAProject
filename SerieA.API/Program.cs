@@ -11,6 +11,8 @@ var connectionString = builder.Configuration.GetConnectionString("SerieADb")
 builder.Services.AddDbContext<SerieADbContext>(options =>
     options.UseSqlServer(connectionString));
 
+builder.Services.AddAutoMapper(cfg => cfg.LicenseKey = builder.Configuration["AutoMapper:LicenseKey"], typeof(Program));
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -25,6 +27,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
         options.SwaggerEndpoint("/openapi/v1.json", "SerieA API v1"));   // Ekran: /swagger
+    app.Services.GetRequiredService<AutoMapper.IMapper>().ConfigurationProvider.AssertConfigurationIsValid();
 }
 
 app.UseHttpsRedirection();
