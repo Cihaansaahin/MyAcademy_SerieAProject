@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using SerieA.API.DTOs.TeamDtos;
 using SerieA.API.Entities;
-namespace SerieA.API.Mappings;
 using SerieA.API.DTOs.MatchDtos;
+
+namespace SerieA.API.Mappings;
+
 
 public class MappingProfile : Profile
 {
@@ -12,5 +14,7 @@ public class MappingProfile : Profile
         CreateMap<CreateTeamDto, Team>(MemberList.Source);
         CreateMap<UpdateTeamDto, Team>(MemberList.Source);
         CreateMap<Match, ResultMatchDto>();
+        CreateMap<CreateMatchDto, Match>(MemberList.Source);
+        CreateMap<UpdateMatchDto, Match>(MemberList.Source);
     }
 }
