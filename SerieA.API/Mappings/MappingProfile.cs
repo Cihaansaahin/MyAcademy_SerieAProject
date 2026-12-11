@@ -35,6 +35,8 @@ public class MappingProfile : Profile
 
         // MatchCard
         CreateMap<MatchCard, ResultMatchCardDto>();
+        CreateMap<CreateMatchCardDto, MatchCard>(MemberList.Source);
+        CreateMap<UpdateMatchCardDto, MatchCard>(MemberList.Source);
 
         // Substitution
         CreateMap<Substitution, ResultSubstitutionDto>();
