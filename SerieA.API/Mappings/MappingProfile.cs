@@ -30,6 +30,8 @@ public class MappingProfile : Profile
 
         // MatchGoal
         CreateMap<MatchGoal, ResultMatchGoalDto>();
+        CreateMap<CreateMatchGoalDto, MatchGoal>(MemberList.Source);
+        CreateMap<UpdateMatchGoalDto, MatchGoal>(MemberList.Source);
 
         // MatchCard
         CreateMap<MatchCard, ResultMatchCardDto>();
