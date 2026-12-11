@@ -14,7 +14,7 @@ public class MatchesController(SerieADbContext context, IMapper mapper) : Contro
 {
     // GET /api/matches?week=12&status=Finished&team=inter
     [HttpGet]
-    public async Task<ActionResult<List<ResultMatchDto>>> GetAll(
+    public async Task<ActionResult<List<ResultMatchDetailDto>>> GetAll(
         [FromQuery] int? week, [FromQuery] MatchStatus? status, [FromQuery] string? team)
     {
         var query = context.Matches.AsQueryable();
@@ -30,13 +30,13 @@ public class MatchesController(SerieADbContext context, IMapper mapper) : Contro
 
         return await query
             .OrderBy(m => m.Week).ThenBy(m => m.MatchDate).ThenBy(m => m.Id)
-            .ProjectTo<ResultMatchDto>(mapper.ConfigurationProvider)
+            .ProjectTo<ResultMatchDetailDto>(mapper.ConfigurationProvider)
             .ToListAsync();
     }
 
     // GET /api/matches/week/12
     [HttpGet("week/{week:int}")]
-    public async Task<ActionResult<List<ResultMatchDto>>> GetByWeek(int week)
+    public async Task<ActionResult<List<ResultMatchDetailDto>>> GetByWeek(int week)
     {
         if (week is < 1 or > 38)
             return BadRequest(Msg("Hafta 1 ile 38 arasında olmalı."));
@@ -44,13 +44,13 @@ public class MatchesController(SerieADbContext context, IMapper mapper) : Contro
         return await context.Matches
             .Where(m => m.Week == week)
             .OrderBy(m => m.MatchDate).ThenBy(m => m.Id)
-            .ProjectTo<ResultMatchDto>(mapper.ConfigurationProvider)
+            .ProjectTo<ResultMatchDetailDto>(mapper.ConfigurationProvider)
             .ToListAsync();
     }
 
     // GET /api/matches/13  -> yoksa 404
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ResultMatchDto>> GetById(int id)
+    public async Task<ActionResult<ResultMatchDetailDto>> GetById(int id)
     {
         var match = await FindDtoAsync(id);
         return match is null ? NotFound(Msg($"{id} numaralı maç bulunamadı.")) : match;
@@ -58,7 +58,9 @@ public class MatchesController(SerieADbContext context, IMapper mapper) : Contro
 
     // POST /api/matches  -> 201 / 400
     [HttpPost]
-    public async Task<ActionResult<ResultMatchDto>> Create(CreateMatchDto dto)
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ResultMatchDetailDto>> Create(CreateMatchDto dto)
     {
         var error = await ValidateAsync(dto.HomeTeamId, dto.AwayTeamId, dto.Week, dto.Status, dto.HomeScore, dto.AwayScore);
         if (error is not null) return BadRequest(Msg(error));
@@ -136,9 +138,9 @@ public class MatchesController(SerieADbContext context, IMapper mapper) : Contro
             match.Stadium = (await context.Teams.FindAsync(match.HomeTeamId))!.Stadium;
     }
 
-    private Task<ResultMatchDto?> FindDtoAsync(int id) =>
+    private Task<ResultMatchDetailDto?> FindDtoAsync(int id) =>
         context.Matches.Where(m => m.Id == id)
-            .ProjectTo<ResultMatchDto>(mapper.ConfigurationProvider)
+            .ProjectTo<ResultMatchDetailDto>(mapper.ConfigurationProvider)
             .FirstOrDefaultAsync();
 
     private static object Msg(string message) => new { message };
