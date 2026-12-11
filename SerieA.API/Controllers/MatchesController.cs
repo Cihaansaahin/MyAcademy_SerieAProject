@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SerieA.API.Context;
 using SerieA.API.DTOs.MatchDtos;
+using SerieA.API.Entities;
 
 namespace SerieA.API.Controllers
 {
@@ -11,6 +12,28 @@ namespace SerieA.API.Controllers
     [Route("api/[controller]")]
     public class MatchesController(SerieADbContext context, IMapper mapper) : ControllerBase
     {
+        [HttpGet]
+        public async Task<ActionResult<List<ResultMatchDto>>> GetAll(
+        [FromQuery] int? week, [FromQuery] MatchStatus? status, [FromQuery] string? team)
+        {
+            var query = context.Matches.AsQueryable();
+
+            if (week is not null)
+                query = query.Where(m => m.Week == week);
+
+            if (status is not null)
+                query = query.Where(m => m.Status == status);
+
+            if (!string.IsNullOrWhiteSpace(team))
+                query = query.Where(m => m.HomeTeam.Name.Contains(team) || m.AwayTeam.Name.Contains(team));
+
+            return await query
+                .OrderBy(m => m.Week).ThenBy(m => m.MatchDate).ThenBy(m => m.Id)
+                .ProjectTo<ResultMatchDto>(mapper.ConfigurationProvider)
+                .ToListAsync();
+        }
+
+
         // GET /api/matches/week/12  -> o haftanın maçları, tarihe göre sıralı
         [HttpGet("week/{week:int}")]
         public async Task<ActionResult<List<ResultMatchDto>>> GetByWeek(int week)
