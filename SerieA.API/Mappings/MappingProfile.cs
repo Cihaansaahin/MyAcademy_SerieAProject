@@ -40,5 +40,7 @@ public class MappingProfile : Profile
 
         // Substitution
         CreateMap<Substitution, ResultSubstitutionDto>();
+        CreateMap<CreateSubstitutionDto, Substitution>(MemberList.Source);
+        CreateMap<UpdateSubstitutionDto, Substitution>(MemberList.Source);
     }
 }
