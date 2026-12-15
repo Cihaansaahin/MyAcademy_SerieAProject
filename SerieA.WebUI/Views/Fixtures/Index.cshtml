@@ -1,6 +1,8 @@
 ﻿@model FixturesViewModel
+@using System.Globalization
 @{
     ViewData["Title"] = "Fikstür";
+    var tr = new CultureInfo("tr-TR");
 }
 
 @section Styles {
@@ -10,14 +12,42 @@
 <div class="fixtures-shell">
 
     <partial name="_FixturesHero" model="Model" />
-
     <partial name="_WeekSelector" model="Model" />
     <partial name="_WeekInfo" model="Model" />
 
     <div class="fixtures-body">
         <div class="row g-4">
             <div class="col-lg-8">
-                @* 6. parça: haftanın maçları (_FixtureCard) *@
+                <section class="panel" aria-labelledby="fixtures-title">
+                    <div class="panel__head">
+                        <h2 class="panel__title" id="fixtures-title">Haftanın maçları</h2>
+                        <span class="panel__sub">Saatler Türkiye saatine göre</span>
+                    </div>
+                    <div class="fixtures-list">
+                        @if (Model.Matches.Count == 0)
+                        {
+                            <p class="page-note">Bu hafta için henüz fikstür yayımlanmadı.</p>
+                        }
+
+                        @foreach (var day in Model.Matches.GroupBy(m => m.MatchDate.Date))
+                        {
+                            var dayText = day.Key.ToString("d MMMM dddd", tr);
+
+                            <section class="day-group" aria-label="@dayText">
+                                <div class="day-head">
+                                    <h3 class="day-head__date">@dayText</h3>
+                                    <span class="day-head__count">@day.Count() maç</span>
+                                </div>
+                                <ul class="day-list">
+                                    @foreach (var m in day)
+                                    {
+                                        <partial name="_FixtureCard" model="m" />
+                                    }
+                                </ul>
+                            </section>
+                        }
+                    </div>
+                </section>
             </div>
 
             <aside class="col-lg-4" aria-label="Haftanın özeti ve öne çıkan maç">
