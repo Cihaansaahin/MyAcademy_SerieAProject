@@ -8,6 +8,15 @@
         public List<SubstitutionViewModel> Substitutions { get; set; } = [];
 
 
+
+        
+    // Gol kayıtları skorla tutarlı mı? (Sadece ayrıntılı girilmiş maçlarda devre skoru hesaplanabilir)
+    public bool GoalsComplete => HasScore && Goals.Count == HomeScore + AwayScore;
+
+    // İlk yarı skoru: 45. dakika ve öncesi (45+2 dahil)
+    public int HalfTimeHome => Goals.Count(g => g.TeamId == HomeTeamId && g.Minute <= 45);
+    public int HalfTimeAway => Goals.Count(g => g.TeamId == AwayTeamId && g.Minute <= 45);
+
         // Goller + kartlar + değişiklikler: dakikaya göre tek liste (zaman çizelgesi ve akış şeridi için)
         public List<MatchEventViewModel> Events
         {

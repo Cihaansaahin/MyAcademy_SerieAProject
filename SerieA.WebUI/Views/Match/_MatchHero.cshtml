@@ -8,9 +8,7 @@
     var homeLost = decided && Model.HomeScore < Model.AwayScore;
     var awayLost = decided && Model.AwayScore < Model.HomeScore;
 
-    // İlk yarı skoru: 45. dakika ve öncesi (45+2 dahil)
-    var htHome = Model.Goals.Count(g => g.TeamId == Model.HomeTeamId && g.Minute <= 45);
-    var htAway = Model.Goals.Count(g => g.TeamId == Model.AwayTeamId && g.Minute <= 45);
+    
 
     var homeGoals = Model.Goals.Where(g => g.TeamId == Model.HomeTeamId).ToList();
     var awayGoals = Model.Goals.Where(g => g.TeamId == Model.AwayTeamId).ToList();
@@ -50,7 +48,10 @@
                 <p class="sb-score__value" aria-label="Skor: @Model.HomeTeamName @Model.HomeScore, @Model.AwayTeamName @Model.AwayScore">
                     <span class="@(homeLost ? "is-loser" : null)">@Model.HomeScore</span><span class="sb-score__sep" aria-hidden="true"></span><span class="@(awayLost ? "is-loser" : null)">@Model.AwayScore</span>
                 </p>
-                <p class="sb-score__ht">İlk yarı @(htHome)-@(htAway)</p>
+                @if (Model.GoalsComplete)
+                {
+                    <p class="sb-score__ht">İlk yarı @(Model.HalfTimeHome)-@(Model.HalfTimeAway)</p>
+                }
             }
             else
             {
