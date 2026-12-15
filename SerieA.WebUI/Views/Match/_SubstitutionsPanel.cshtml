@@ -1,0 +1,35 @@
+﻿@model MatchDetailViewModel
+@{
+    var sides = new[]
+    {
+        (Name: Model.HomeTeamName, Short: Model.HomeTeamShortName, A: Model.HomeTeamPrimaryColor, B: Model.HomeTeamSecondaryColor,
+         Subs: Model.Substitutions.Where(s => s.TeamId == Model.HomeTeamId).ToList()),
+        (Name: Model.AwayTeamName, Short: Model.AwayTeamShortName, A: Model.AwayTeamPrimaryColor, B: Model.AwayTeamSecondaryColor,
+         Subs: Model.Substitutions.Where(s => s.TeamId == Model.AwayTeamId).ToList())
+    };
+}
+
+<section class="panel" aria-labelledby="subs-title">
+    <div class="panel__head"><h2 class="panel__title" id="subs-title">Oyuncu değişiklikleri</h2></div>
+    <div class="split">
+        @foreach (var side in sides)
+        {
+            <div class="split__col">
+                <h3 class="split__team"><span class="team-crest team-crest--xs" style="--crest-a:@side.A;--crest-b:@side.B" aria-hidden="true">@side.Short</span>@side.Name<span class="split__count">@side.Subs.Count değişiklik</span></h3>
+                <ul class="item-list">
+                    @foreach (var s in side.Subs)
+                    {
+                        <li>
+                            <span class="item-minute">@s.MinuteText</span>
+                            <span class="item-main"><strong class="sub-in">@s.PlayerIn</strong><small class="sub-out">@s.PlayerOut</small></span>
+                        </li>
+                    }
+                    @if (side.Subs.Count == 0)
+                    {
+                        <li><span class="item-main"><small>Değişiklik yok</small></span></li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</section>
