@@ -3,40 +3,53 @@
     ViewData["Title"] = "Puan Durumu";
 }
 
-<h1>Serie A Puan Durumu</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/standings.css" asp-append-version="true" />
+}
 
-<table class="table table-sm">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Takım</th>
-            <th>O</th>
-            <th>G</th>
-            <th>B</th>
-            <th>M</th>
-            <th>AG</th>
-            <th>YG</th>
-            <th>AV</th>
-            <th>Puan</th>
-            <th>Form</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var s in Model)
-        {
+<div class="standings-shell" data-standings>
+
+    <partial name="_StandingsHero" model="Model" />
+
+    @* GEÇİCİ: 8. parçada _StandingsTable gelince bu tablo silinecek *@
+    <table class="table table-sm mt-4">
+        <thead>
             <tr>
-                <td>@s.Position</td>
-                <td>@s.TeamName</td>
-                <td>@s.Played</td>
-                <td>@s.Won</td>
-                <td>@s.Drawn</td>
-                <td>@s.Lost</td>
-                <td>@s.GoalsFor</td>
-                <td>@s.GoalsAgainst</td>
-                <td>@s.GoalDifference</td>
-                <td><strong>@s.Points</strong></td>
-                <td>@string.Join(" ", s.Form)</td>
+                <th>#</th>
+                <th>Takım</th>
+                <th>O</th>
+                <th>G</th>
+                <th>B</th>
+                <th>M</th>
+                <th>AG</th>
+                <th>YG</th>
+                <th>AV</th>
+                <th>Puan</th>
+                <th>Form</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Position</td>
+                    <td>@s.TeamName</td>
+                    <td>@s.Played</td>
+                    <td>@s.Won</td>
+                    <td>@s.Drawn</td>
+                    <td>@s.Lost</td>
+                    <td>@s.GoalsFor</td>
+                    <td>@s.GoalsAgainst</td>
+                    <td>@s.GoalDifference</td>
+                    <td><strong>@s.Points</strong></td>
+                    <td>@string.Join(" ", s.Form)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/standings.js" asp-append-version="true"></script>
+}

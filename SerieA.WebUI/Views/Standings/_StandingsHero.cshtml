@@ -1,0 +1,22 @@
+﻿@model List<StandingViewModel>
+@{
+    // Hafta = takımların oynadığı en yüksek maç sayısı (liste boşsa 0)
+    var week = Model.Select(t => t.Played).DefaultIfEmpty().Max();
+}
+
+<header class="standings-hero">
+    <div class="hero-top">
+        <div>
+            <div class="hero-league"><span class="league-mark" aria-hidden="true">SA</span>İtalya, Serie A</div>
+            <h1 class="hero-title">Serie A Puan Durumu</h1>
+            <p class="hero-subtitle">@week. hafta sonunda güncel sıralama, gol dengesi ve son 5 maçlık form durumu.</p>
+        </div>
+        <dl class="hero-meta">
+            <div><dt>Sezon</dt><dd>2026/27</dd></div>
+            <div><dt>Hafta</dt><dd>@week</dd></div>
+            <div><dt>Takım sayısı</dt><dd>@Model.Count</dd></div>
+        </dl>
+    </div>
+
+    @* 6. parçada buraya _PointsLadder (puan dağılımı) gelecek *@
+</header>
