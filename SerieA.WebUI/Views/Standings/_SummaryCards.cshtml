@@ -1,0 +1,72 @@
+﻿@model List<StandingViewModel>
+@using System.Globalization
+@{
+    // 18. sıra yoksa (veri eksikse) kartları hiç gösterme
+    if (Model.Count < 18) { return; }
+
+    var tr = new CultureInfo("tr-TR");
+    string PerMatch(int goals, int played) => (played == 0 ? 0 : (double)goals / played).ToString("0.00", tr);
+
+    var leader = Model[0];
+    var leaderGap = leader.Points - Model[1].Points;
+
+    var topAttack = Model.MaxBy(t => t.GoalsFor)!;
+    var bestDefence = Model.MinBy(t => t.GoalsAgainst)!;
+
+    var relegation = Model[17];                                  // 18. sıra (liste 0'dan başlar)
+    var safetyGap = Model[16].Points - relegation.Points;        // 17. sıraya fark
+}
+
+<section class="summary-section" aria-label="Haftanın öne çıkanları">
+    <div class="row g-3">
+
+        <div class="col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--leader">
+                <div class="stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z" /><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6" /></svg></div>
+                <div class="stat-card__body">
+                    <p class="stat-card__label">Lider</p>
+                    <p class="stat-card__team"><span class="team-crest team-crest--sm" style="--crest-a:@leader.TeamPrimaryColor;--crest-b:@leader.TeamSecondaryColor" aria-hidden="true">@leader.TeamShortName</span>@leader.TeamName</p>
+                    <p class="stat-card__note">@(leaderGap == 0 ? "2. sırayla puan eşit" : $"2. sıraya {leaderGap} puan fark")</p>
+                </div>
+                <p class="stat-card__value">@leader.Points<small>puan</small></p>
+            </article>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--attack">
+                <div class="stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.6l3.3 2.4-1.3 3.8h-4l-1.3-3.8z" /></svg></div>
+                <div class="stat-card__body">
+                    <p class="stat-card__label">En çok gol atan</p>
+                    <p class="stat-card__team"><span class="team-crest team-crest--sm" style="--crest-a:@topAttack.TeamPrimaryColor;--crest-b:@topAttack.TeamSecondaryColor" aria-hidden="true">@topAttack.TeamShortName</span>@topAttack.TeamName</p>
+                    <p class="stat-card__note">Maç başına @PerMatch(topAttack.GoalsFor, topAttack.Played) gol</p>
+                </div>
+                <p class="stat-card__value">@topAttack.GoalsFor<small>gol</small></p>
+            </article>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--defence">
+                <div class="stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /></svg></div>
+                <div class="stat-card__body">
+                    <p class="stat-card__label">En az gol yiyen</p>
+                    <p class="stat-card__team"><span class="team-crest team-crest--sm" style="--crest-a:@bestDefence.TeamPrimaryColor;--crest-b:@bestDefence.TeamSecondaryColor" aria-hidden="true">@bestDefence.TeamShortName</span>@bestDefence.TeamName</p>
+                    <p class="stat-card__note">Maç başına @PerMatch(bestDefence.GoalsAgainst, bestDefence.Played) gol</p>
+                </div>
+                <p class="stat-card__value">@bestDefence.GoalsAgainst<small>gol</small></p>
+            </article>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <article class="stat-card stat-card--danger">
+                <div class="stat-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 6M20 10v5h-5" /></svg></div>
+                <div class="stat-card__body">
+                    <p class="stat-card__label">Düşme hattı başlangıcı</p>
+                    <p class="stat-card__team"><span class="team-crest team-crest--sm" style="--crest-a:@relegation.TeamPrimaryColor;--crest-b:@relegation.TeamSecondaryColor" aria-hidden="true">@relegation.TeamShortName</span>@relegation.TeamName</p>
+                    <p class="stat-card__note">@relegation.Points puan, @(safetyGap == 0 ? "kurtuluşla puan eşit" : $"kurtuluşa {safetyGap} puan")</p>
+                </div>
+                <p class="stat-card__value">18.<small>sıra</small></p>
+            </article>
+        </div>
+
+    </div>
+</section>
