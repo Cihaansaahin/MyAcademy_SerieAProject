@@ -1,0 +1,52 @@
+﻿@model FixturesViewModel
+@using System.Globalization
+@{
+    var tr = new CultureInfo("tr-TR");
+
+    var scored = Model.Matches.Where(m => m.HasScore).ToList();          // biten + canlı
+    var finished = scored.Where(m => m.Status == "Finished").ToList();  // sadece biten
+
+    var goals = scored.Sum(m => m.HomeScore!.Value + m.AwayScore!.Value);
+    var avg = (scored.Count == 0 ? 0 : (double)goals / scored.Count).ToString("0.00", tr);
+
+    var draws = finished.Count(m => m.HomeScore == m.AwayScore);
+    var homeWins = finished.Count(m => m.HomeScore > m.AwayScore);
+    var awayWins = finished.Count(m => m.HomeScore < m.AwayScore);
+}
+
+<section class="panel" aria-labelledby="summary-title">
+    <div class="panel__head"><h2 class="panel__title" id="summary-title">@Model.Week. Hafta özeti</h2></div>
+
+    <dl class="summary-list">
+        <div><dt>Maç</dt><dd>@Model.Matches.Count</dd></div>
+        <div><dt>Tamamlanan</dt><dd>@finished.Count</dd></div>
+        <div><dt>Gol</dt><dd>@goals</dd></div>
+        <div><dt>Maç başına gol</dt><dd>@avg</dd></div>
+        <div><dt>Beraberlik</dt><dd>@draws</dd></div>
+        <div><dt>Ev sahibi galibiyeti</dt><dd>@homeWins</dd></div>
+        <div><dt>Deplasman galibiyeti</dt><dd>@awayWins</dd></div>
+    </dl>
+
+    <div class="result-split">
+        <span class="result-split__title">Sonuç dağılımı</span>
+        @if (finished.Count > 0)
+        {
+            <div class="result-split__bar" aria-hidden="true">
+                <span class="r-home" style="flex:@homeWins"></span>
+                <span class="r-draw" style="flex:@draws"></span>
+                <span class="r-away" style="flex:@awayWins"></span>
+            </div>
+            <div class="result-split__legend">
+                <span><i style="background:var(--blue)"></i>Ev @homeWins</span>
+                <span><i style="background:var(--dim)"></i>Beraberlik @draws</span>
+                <span><i style="background:var(--ice)"></i>Deplasman @awayWins</span>
+            </div>
+        }
+        else
+        {
+            <div class="result-split__legend"><span>Henüz tamamlanan maç yok</span></div>
+        }
+    </div>
+
+    <p class="summary-note">Gol sayısına canlı maçlar dahildir, sonuçlar yalnızca biten maçlardan hesaplanır.</p>
+</section>
