@@ -25,5 +25,19 @@
         public string? AwayTeamLogoUrl { get; set; }
         public string AwayTeamPrimaryColor { get; set; } = string.Empty;
         public string AwayTeamSecondaryColor { get; set; } = string.Empty;
+
+
+        // Durumun Türkçe karşılığı (tek yerden yönetilir)
+        public string StatusText => Status switch
+        {
+            "NotStarted" => "Başlamadı",
+            "Live" => "Canlı",
+            "Finished" => "Maç bitti",
+            "Postponed" => "Ertelendi",
+            _ => Status
+        };
+
+        // Skor gösterilir mi? Sadece biten / canlı maçta ve skor varsa
+        public bool HasScore => Status is "Finished" or "Live" && HomeScore is not null && AwayScore is not null;
     }
 }

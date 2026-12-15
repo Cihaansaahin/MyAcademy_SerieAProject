@@ -1,0 +1,47 @@
+﻿@model FixturesViewModel
+@using System.Globalization
+@{
+    var tr = new CultureInfo("tr-TR");
+    var option = Model.Weeks.FirstOrDefault(w => w.Week == Model.Week);
+    var range = option is null ? "" : $"{option.Start.ToString("d MMMM", tr)} – {option.End.ToString("d MMMM yyyy", tr)}";
+
+    var total = Model.Matches.Count;
+    var finished = Model.Matches.Count(m => m.Status == "Finished");
+    var live = Model.Matches.Count(m => m.Status == "Live");
+    var goals = Model.Matches.Where(m => m.HasScore).Sum(m => m.HomeScore!.Value + m.AwayScore!.Value);
+
+    var doneText = total > 0 && finished == total ? "Hafta tamamlandı" : $"{finished} / {total} maç tamamlandı";
+}
+
+<section class="panel week-info">
+    <div>
+        <h2 class="week-info__title">@Model.Week. Hafta</h2>
+        <p class="week-info__range">@range</p>
+    </div>
+
+    <ul class="week-facts">
+        <li><strong>@total</strong>maç</li>
+        <li><strong>@Model.TeamCount</strong>takım</li>
+        <li><strong>@goals</strong>gol</li>
+        @if (live > 0)
+        {
+            <li><strong>@live</strong>canlı</li>
+        }
+    </ul>
+
+    <div class="week-progress">
+        <div class="week-progress__head"><span>Hafta ilerlemesi</span><strong>@doneText</strong></div>
+        <div class="week-progress__bar" aria-hidden="true">
+            @foreach (var m in Model.Matches)
+            {
+                <span class="seg seg--@m.Status" title="@m.HomeTeamName - @m.AwayTeamName: @m.StatusText"></span>
+            }
+        </div>
+        <div class="week-progress__legend" aria-hidden="true">
+            <span><i style="background:rgba(31,201,138,.6)"></i>Bitti</span>
+            <span><i style="background:var(--green)"></i>Canlı</span>
+            <span><i></i>Başlamadı</span>
+            <span><i style="background:var(--amber)"></i>Ertelendi</span>
+        </div>
+    </div>
+</section>
