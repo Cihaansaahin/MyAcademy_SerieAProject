@@ -17,6 +17,8 @@
     --amber: #F2B53B;
     --red: #F2475C;
     --draw: #6B7A98;
+    --line-hover: #2C4675;
+    --ice: #A9BCDF;
     --radius-lg: 20px;
     --radius-md: 14px;
     --radius-sm: 10px;
@@ -137,6 +139,7 @@ h1, h2, h3 {
 
 .team-crest--sm {
     --size: 28px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18), 0 10px 26px rgba(0, 0, 0, .35);
 }
 .site-footer {
     margin-top: 48px;
