@@ -8,6 +8,8 @@ public class FixturesViewModel
     public int TeamCount { get; set; }                          // Hero'daki takım sayısı
     public List<WeekOption> Weeks { get; set; } = [];           // Hafta seçicideki butonlar
     public List<MatchViewModel> Matches { get; set; } = [];     // Seçili haftanın maçları
+
+    public MatchViewModel? FeaturedMatch { get; set; }          // Haftanın öne çıkan maçı
 }
 
 // Hafta seçicideki tek buton: hafta numarası ve tarih aralığı

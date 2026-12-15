@@ -53,7 +53,10 @@
             <aside class="col-lg-4" aria-label="Haftanın özeti ve öne çıkan maç">
                 <div class="side-stack">
                     <partial name="_WeeklySummary" model="Model" />
-                    @* 8. parça: _FeaturedMatch *@
+                    @if (Model.FeaturedMatch is not null)
+                    {
+                        <partial name="_FeaturedMatch" model="Model.FeaturedMatch" />
+                    }
                 </div>
             </aside>
         </div>

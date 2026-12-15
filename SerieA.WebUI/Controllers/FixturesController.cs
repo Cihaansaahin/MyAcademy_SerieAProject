@@ -32,6 +32,14 @@ public class FixturesController(IHttpClientFactory httpClientFactory) : Controll
 
         // 2) Seçili haftanın maçları (case'teki endpoint)
         var matches = await client.GetFromJsonAsync<List<MatchViewModel>>($"api/matches/week/{selected}") ?? [];
+        matches = matches.OrderBy(m => m.MatchDate).ThenBy(m => m.Id).ToList();
+
+        // 3) Öne çıkan maç: iki takımın puan sırası toplamı en küçük olan maç
+        var standings = await client.GetFromJsonAsync<List<StandingViewModel>>("api/standings") ?? [];
+        var rank = standings.ToDictionary(s => s.TeamId, s => s.Position);
+        int Rank(int teamId) => rank.GetValueOrDefault(teamId, 99);
+
+        var featured = matches.OrderBy(m => Rank(m.HomeTeamId) + Rank(m.AwayTeamId)).FirstOrDefault();
 
         var model = new FixturesViewModel
         {
@@ -39,7 +47,8 @@ public class FixturesController(IHttpClientFactory httpClientFactory) : Controll
             CurrentWeek = currentWeek,
             TeamCount = all.SelectMany(m => new[] { m.HomeTeamId, m.AwayTeamId }).Distinct().Count(),
             Weeks = weeks,
-            Matches = matches.OrderBy(m => m.MatchDate).ThenBy(m => m.Id).ToList()
+            Matches = matches,
+            FeaturedMatch = featured
         };
 
         return View(model);
