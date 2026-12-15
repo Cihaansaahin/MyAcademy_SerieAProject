@@ -10,5 +10,6 @@
         public string CardType { get; set; } = string.Empty; // "Yellow" | "Red"
         public int Minute { get; set; }
         public int? ExtraMinute { get; set; }
+        public string MinuteText => ExtraMinute is int extra ? $"{Minute}+{extra}'" : $"{Minute}'";
     }
 }
