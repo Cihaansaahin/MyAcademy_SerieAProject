@@ -1,0 +1,54 @@
+﻿@model MatchDetailViewModel
+@using System.Globalization
+@{
+    // Olay kaydı eksikse kart / değişiklik 0 görünür → paneli hiç gösterme
+    if (!Model.GoalsComplete) { return; }
+
+    int HomeCount<T>(IEnumerable<T> items, Func<T, bool> isHome) => items.Count(isHome);
+
+    var rows = new[]
+    {
+        (Label: "Gol", Home: Model.HomeScore ?? 0, Away: Model.AwayScore ?? 0, Muted: false),
+        (Label: "Değişiklik",
+         Home: Model.Substitutions.Count(s => s.TeamId == Model.HomeTeamId),
+         Away: Model.Substitutions.Count(s => s.TeamId == Model.AwayTeamId), Muted: false),
+        (Label: "Sarı kart",
+         Home: Model.Cards.Count(c => c.TeamId == Model.HomeTeamId && c.CardType == "Yellow"),
+         Away: Model.Cards.Count(c => c.TeamId == Model.AwayTeamId && c.CardType == "Yellow"), Muted: true),
+        (Label: "Kırmızı kart",
+         Home: Model.Cards.Count(c => c.TeamId == Model.HomeTeamId && c.CardType == "Red"),
+         Away: Model.Cards.Count(c => c.TeamId == Model.AwayTeamId && c.CardType == "Red"), Muted: true)
+    };
+
+    // Çubuk genişliği: değer / (ev + dep), CSS için noktalı yüzde
+    string Width(int value, int total) =>
+        total == 0 ? "0%" : $"calc({(value * 100.0 / total).ToString("0.#", CultureInfo.InvariantCulture)}% - 2px)";
+}
+
+<section class="panel" aria-labelledby="stats-title">
+    <div class="panel__head">
+        <h2 class="panel__title" id="stats-title">İstatistikler</h2>
+        <div class="stats-teams" aria-hidden="true">
+            <span><span class="team-crest team-crest--xs" style="--crest-a:@Model.HomeTeamPrimaryColor;--crest-b:@Model.HomeTeamSecondaryColor">@Model.HomeTeamShortName</span>@Model.HomeTeamName</span>
+            <span>@Model.AwayTeamName<span class="team-crest team-crest--xs" style="--crest-a:@Model.AwayTeamPrimaryColor;--crest-b:@Model.AwayTeamSecondaryColor">@Model.AwayTeamShortName</span></span>
+        </div>
+    </div>
+
+    <ul class="stat-list">
+        @foreach (var r in rows)
+        {
+            var total = r.Home + r.Away;
+            <li class="stat-row @(r.Muted ? "stat-row--muted" : null)">
+                <div class="stat-row__values">
+                    <span class="stat-val @(r.Home > r.Away ? "is-lead" : null)">@r.Home</span>
+                    <span class="stat-row__label">@r.Label</span>
+                    <span class="stat-val stat-val--away @(r.Away > r.Home ? "is-lead" : null)">@r.Away</span>
+                </div>
+                <div class="stat-bar" aria-hidden="true">
+                    <span class="bar-home" style="--w:@Width(r.Home, total)"></span>
+                    <span class="bar-away" style="--w:@Width(r.Away, total)"></span>
+                </div>
+            </li>
+        }
+    </ul>
+</section>
