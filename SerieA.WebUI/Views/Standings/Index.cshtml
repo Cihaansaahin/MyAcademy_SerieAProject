@@ -1,0 +1,42 @@
+﻿@model List<StandingViewModel>
+@{
+    ViewData["Title"] = "Puan Durumu";
+}
+
+<h1>Serie A Puan Durumu</h1>
+
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Takım</th>
+            <th>O</th>
+            <th>G</th>
+            <th>B</th>
+            <th>M</th>
+            <th>AG</th>
+            <th>YG</th>
+            <th>AV</th>
+            <th>Puan</th>
+            <th>Form</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Position</td>
+                <td>@s.TeamName</td>
+                <td>@s.Played</td>
+                <td>@s.Won</td>
+                <td>@s.Drawn</td>
+                <td>@s.Lost</td>
+                <td>@s.GoalsFor</td>
+                <td>@s.GoalsAgainst</td>
+                <td>@s.GoalDifference</td>
+                <td><strong>@s.Points</strong></td>
+                <td>@string.Join(" ", s.Form)</td>
+            </tr>
+        }
+    </tbody>
+</table>
