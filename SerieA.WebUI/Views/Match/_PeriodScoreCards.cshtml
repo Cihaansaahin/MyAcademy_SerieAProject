@@ -1,0 +1,43 @@
+﻿@model MatchDetailViewModel
+@{
+    // Skor yoksa (maç oynanmadı) hiç kart gösterme
+    if (!Model.HasScore) { return; }
+
+    var home = Model.HomeScore!.Value;
+    var away = Model.AwayScore!.Value;
+    var htHome = Model.HalfTimeHome;
+    var htAway = Model.HalfTimeAway;
+
+    // Bir periyodun notu: "Milan önde" / "Berabere"
+    string Lead(int h, int a) => h > a ? $"{Model.HomeTeamName} önde"
+                               : a > h ? $"{Model.AwayTeamName} önde"
+                               : "Berabere";
+
+    // Sonuç notu: biten maçta "kazandı", canlı maçta "önde"
+    var finalNote = Model.Status == "Finished"
+        ? (home > away ? $"{Model.HomeTeamName} kazandı"
+         : away > home ? $"{Model.AwayTeamName} kazandı"
+         : "Berabere bitti")
+        : Lead(home, away);
+}
+
+<div class="period-cards">
+    @if (Model.GoalsComplete)
+    {
+        <article class="period-card">
+            <p class="period-card__label">İlk yarı</p>
+            <p class="period-card__score">@(htHome)-@(htAway)</p>
+            <p class="period-card__note">@Lead(htHome, htAway)</p>
+        </article>
+        <article class="period-card">
+            <p class="period-card__label">İkinci yarı</p>
+            <p class="period-card__score">@(home - htHome)-@(away - htAway)</p>
+            <p class="period-card__note">@Lead(home - htHome, away - htAway)</p>
+        </article>
+    }
+    <article class="period-card period-card--final">
+        <p class="period-card__label">Sonuç</p>
+        <p class="period-card__score">@(home)-@(away)</p>
+        <p class="period-card__note">@finalNote</p>
+    </article>
+</div>
