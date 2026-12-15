@@ -1,0 +1,58 @@
+﻿@model List<StandingViewModel>
+@{
+    var week = Model.Select(t => t.Played).DefaultIfEmpty().Max();
+}
+
+<section class="table-panel" aria-labelledby="table-title">
+    <div class="table-toolbar">
+        <h2 class="table-toolbar__title" id="table-title">Genel sıralama</h2>
+        <div class="table-toolbar__controls">
+            <div class="zone-filter" role="group" aria-label="Bölgeye göre filtrele">
+                <button type="button" class="zone-chip zone-chip--all" data-zone-filter="all" aria-pressed="true">Tümü</button>
+                <button type="button" class="zone-chip zone-chip--ucl" data-zone-filter="ucl" aria-pressed="false">Şampiyonlar Ligi</button>
+                <button type="button" class="zone-chip zone-chip--europe" data-zone-filter="europe" aria-pressed="false">Avrupa</button>
+                <button type="button" class="zone-chip zone-chip--rel" data-zone-filter="rel" aria-pressed="false">Düşme hattı</button>
+            </div>
+            <label class="team-search">
+                <span class="visually-hidden">Takım ara</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></svg>
+                <input type="search" placeholder="Takım ara" autocomplete="off" data-team-search>
+            </label>
+        </div>
+    </div>
+
+    <div class="standings-table-wrap">
+        <table class="standings-table">
+            <caption class="visually-hidden">Serie A 2026/27, @week. hafta puan durumu</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="col-pos">#</th>
+                    <th scope="col" class="col-team">Takım</th>
+                    <th scope="col" class="col-num"><abbr title="Oynanan maç">O</abbr></th>
+                    <th scope="col" class="col-num"><abbr title="Galibiyet">G</abbr></th>
+                    <th scope="col" class="col-num"><abbr title="Beraberlik">B</abbr></th>
+                    <th scope="col" class="col-num"><abbr title="Mağlubiyet">M</abbr></th>
+                    <th scope="col" class="col-num col-hide-sm"><abbr title="Atılan gol">AG</abbr></th>
+                    <th scope="col" class="col-num col-hide-sm"><abbr title="Yenilen gol">YG</abbr></th>
+                    <th scope="col" class="col-gd"><abbr title="Averaj">AV</abbr></th>
+                    <th scope="col" class="col-pts">Puan</th>
+                    <th scope="col" class="col-form">Son 5 maç</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var team in Model)
+                {
+                    <partial name="_StandingsRow" model="team" />
+                }
+                <tr class="empty-row" data-empty-row hidden>
+                    <td colspan="11"><strong>Bu filtreyle eşleşen takım yok</strong>Aramayı temizle ya da “Tümü” filtresini seç.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-foot">
+        <span>Gösterilen takım: <strong data-visible-count>@Model.Count</strong> / @Model.Count</span>
+        <span>@week. hafta sonu itibarıyla</span>
+    </div>
+</section>

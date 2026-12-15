@@ -12,42 +12,15 @@
     <partial name="_StandingsHero" model="Model" />
     <partial name="_SummaryCards" model="Model" />
 
-    @* GEÇİCİ: 8. parçada _StandingsTable gelince bu tablo silinecek *@
-    <table class="table table-sm mt-4">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Takım</th>
-                <th>O</th>
-                <th>G</th>
-                <th>B</th>
-                <th>M</th>
-                <th>AG</th>
-                <th>YG</th>
-                <th>AV</th>
-                <th>Puan</th>
-                <th>Form</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var s in Model)
-            {
-                <tr>
-                    <td>@s.Position</td>
-                    <td>@s.TeamName</td>
-                    <td>@s.Played</td>
-                    <td>@s.Won</td>
-                    <td>@s.Drawn</td>
-                    <td>@s.Lost</td>
-                    <td>@s.GoalsFor</td>
-                    <td>@s.GoalsAgainst</td>
-                    <td>@s.GoalDifference</td>
-                    <td><strong>@s.Points</strong></td>
-                    <td>@string.Join(" ", s.Form)</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="standings-body">
+        <div class="row g-4">
+            <div class="col-xl-9">
+                <partial name="_StandingsTable" model="Model" />
+            </div>
+
+            @* 8. parçada buraya _StandingsSidebar gelecek *@
+        </div>
+    </div>
 
 </div>
 

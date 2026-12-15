@@ -1,0 +1,53 @@
+﻿@model StandingViewModel
+@{
+    // Bölge sınırı: 4, 6 ve 17. sıranın altına kesikli çizgi
+    var edge = Model.Position switch
+    {
+        4 => "edge-ucl",
+        6 => "edge-europe",
+        17 => "edge-rel",
+        _ => null
+    };
+    var zoneClass = Model.Zone == "" ? null : "zone-" + Model.Zone;
+
+    // Averaj: +16 yeşil, -5 kırmızı, 0 gri
+    var gd = Model.GoalDifference;
+    var gdClass = gd > 0 ? "is-pos" : gd < 0 ? "is-neg" : "is-zero";
+    var gdText = gd > 0 ? $"+{gd}" : gd.ToString();
+
+    // Form harfi → rozet rengi ve açıklaması
+    (string Css, string Title) Badge(string f) => f switch
+    {
+        "G" => ("w", "Galibiyet"),
+        "B" => ("d", "Beraberlik"),
+        _ => ("l", "Mağlubiyet")
+    };
+    var formLabel = "Son 5 maç, eskiden yeniye: " + string.Join(", ", Model.Form.Select(f => Badge(f).Title));
+}
+
+<tr class="standings-row @zoneClass @edge" data-team="@Model.TeamId" data-team-name="@Model.TeamName" data-zone="@Model.Zone" tabindex="0">
+    <td class="col-pos">@Model.Position</td>
+    <th scope="row" class="col-team">
+        <div class="team-cell">
+            <span class="team-crest" style="--crest-a:@Model.TeamPrimaryColor;--crest-b:@Model.TeamSecondaryColor" aria-hidden="true">@Model.TeamShortName</span>
+            <span class="team-name">@Model.TeamName</span>
+        </div>
+    </th>
+    <td class="col-num">@Model.Played</td>
+    <td class="col-num">@Model.Won</td>
+    <td class="col-num">@Model.Drawn</td>
+    <td class="col-num">@Model.Lost</td>
+    <td class="col-num col-hide-sm">@Model.GoalsFor</td>
+    <td class="col-num col-hide-sm">@Model.GoalsAgainst</td>
+    <td class="col-gd"><span class="gd @gdClass">@gdText</span></td>
+    <td class="col-pts">@Model.Points</td>
+    <td class="col-form">
+        <ol class="form-list" aria-label="@formLabel">
+            @foreach (var f in Model.Form)
+            {
+                var b = Badge(f);
+                <li><span class="form-badge form-badge--@b.Css" title="@b.Title">@f</span></li>
+            }
+        </ol>
+    </td>
+</tr>
