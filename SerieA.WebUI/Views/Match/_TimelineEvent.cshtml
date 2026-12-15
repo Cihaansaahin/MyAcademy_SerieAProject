@@ -1,0 +1,35 @@
+﻿@model MatchEventViewModel
+
+<li class="event event--@(Model.IsHome ? "home" : "away") event--@Model.Css" id="@Model.Key" data-type="@Model.Type">
+    <span class="event__minute">@Model.MinuteText</span>
+    <div class="event-card">
+        <span class="event-card__icon">
+            @switch (Model.Type)
+            {
+                case "goal":
+                    <svg class="i-ball" aria-hidden="true"><use href="#i-ball" /></svg>
+                    break;
+                case "card":
+                    <span class="i-card i-card--@Model.Css"></span>
+                    break;
+                default:
+                    <svg width="18" height="18" aria-hidden="true"><use href="#i-swap" /></svg>
+                    break;
+            }
+        </span>
+
+        @if (Model.Type == "sub")
+        {
+            <span class="event-card__body"><span class="event-card__player sub-in">@Model.Player</span><span class="event-card__meta sub-out">@Model.Detail</span></span>
+        }
+        else
+        {
+            <span class="event-card__body"><span class="event-card__player">@Model.Player</span><span class="event-card__meta">@Model.Detail</span></span>
+        }
+
+        @if (Model.Score is not null)
+        {
+            <span class="event-score">@Model.Score</span>
+        }
+    </div>
+</li>

@@ -1,0 +1,58 @@
+﻿@model MatchDetailViewModel
+@{
+    var events = Model.Events;
+    var played = Model.Status is "Finished" or "Live";
+
+    // Devre arası skoru (hero'daki hesapla aynı)
+    var htHome = Model.Goals.Count(g => g.TeamId == Model.HomeTeamId && g.Minute <= 45);
+    var htAway = Model.Goals.Count(g => g.TeamId == Model.AwayTeamId && g.Minute <= 45);
+    var halfShown = false;
+}
+
+<section class="panel" aria-labelledby="timeline-title">
+    <div class="panel__head">
+        <h2 class="panel__title" id="timeline-title">Maç olayları</h2>
+        <div class="event-filter" role="group" aria-label="Olay türüne göre filtrele">
+            <button type="button" class="chip" data-event-filter="all" aria-pressed="true">Tümü</button>
+            <button type="button" class="chip" data-event-filter="goal" aria-pressed="false">Goller</button>
+            <button type="button" class="chip" data-event-filter="card" aria-pressed="false">Kartlar</button>
+            <button type="button" class="chip" data-event-filter="sub" aria-pressed="false">Değişiklikler</button>
+        </div>
+    </div>
+
+    <div class="timeline-legend" aria-hidden="true">
+        <span><span class="team-crest team-crest--xs" style="--crest-a:@Model.HomeTeamPrimaryColor;--crest-b:@Model.HomeTeamSecondaryColor">@Model.HomeTeamShortName</span>@Model.HomeTeamName</span>
+        <span></span>
+        <span>@Model.AwayTeamName<span class="team-crest team-crest--xs" style="--crest-a:@Model.AwayTeamPrimaryColor;--crest-b:@Model.AwayTeamSecondaryColor">@Model.AwayTeamShortName</span></span>
+    </div>
+
+    @if (!played)
+    {
+        <p class="panel__body mb-0">Bu maç henüz oynanmadı.</p>
+    }
+    else
+    {
+        <ol class="timeline">
+            <li class="event event--period"><span class="period-mark">Başlama düdüğü</span></li>
+
+            @foreach (var e in events)
+            {
+                if (!halfShown && e.Minute > 45)
+                {
+                    halfShown = true;
+                    <li class="event event--period"><span class="period-mark">Devre arası <strong>@(htHome)-@(htAway)</strong></span></li>
+                }
+                <partial name="_TimelineEvent" model="e" />
+            }
+
+            @if (Model.Status == "Finished")
+            {
+                if (!halfShown)
+                {
+                    <li class="event event--period"><span class="period-mark">Devre arası <strong>@(htHome)-@(htAway)</strong></span></li>
+                }
+                <li class="event event--period"><span class="period-mark">Maç sonu <strong>@(Model.HomeScore)-@(Model.AwayScore)</strong></span></li>
+            }
+        </ol>
+    }
+</section>
