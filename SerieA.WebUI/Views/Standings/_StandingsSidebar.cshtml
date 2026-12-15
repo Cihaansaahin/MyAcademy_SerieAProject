@@ -1,0 +1,60 @@
+﻿@model List<StandingViewModel>
+@{
+    // Son 5 maç puanı: G = 3, B = 1, M = 0
+    int FormPoints(StandingViewModel t) => t.Form.Sum(f => f == "G" ? 3 : f == "B" ? 1 : 0);
+
+    var formLeaders = Model
+        .OrderByDescending(FormPoints)
+        .ThenBy(t => t.Position)
+        .Take(3)
+        .Select(t => new
+        {
+            Team = t,
+            Points = FormPoints(t),
+            Max = t.Form.Count * 3
+        });
+}
+
+<aside class="col-xl-3" aria-label="Tablo açıklamaları">
+    <div class="side-stack">
+
+        <section class="side-card">
+            <h2 class="side-card__title">Renklerin anlamı</h2>
+            <ul class="legend-list">
+                <li><span class="legend-swatch" style="--swatch:var(--blue)"></span><div><strong>Şampiyonlar Ligi</strong><span>1-4. sıra</span></div></li>
+                <li><span class="legend-swatch" style="--swatch:var(--green)"></span><div><strong>Avrupa kupaları</strong><span>5-6. sıra</span></div></li>
+                <li><span class="legend-swatch" style="--swatch:var(--red)"></span><div><strong>Düşme hattı</strong><span>18-20. sıra</span></div></li>
+            </ul>
+            <ul class="form-key" aria-label="Form rozetleri">
+                <li><span class="form-badge form-badge--w">G</span>Galibiyet</li>
+                <li><span class="form-badge form-badge--d">B</span>Beraberlik</li>
+                <li><span class="form-badge form-badge--l">M</span>Mağlubiyet</li>
+            </ul>
+        </section>
+
+        <section class="side-card">
+            <h2 class="side-card__title">Formda olanlar</h2>
+            <p>Son 5 maçta toplanan puan</p>
+            <ol class="form-leaders">
+                @foreach (var x in formLeaders)
+                {
+                    var percent = x.Max == 0 ? 0 : (int)Math.Round(x.Points * 100.0 / x.Max);
+
+                    <li>
+                        <span class="team-crest team-crest--sm" style="--crest-a:@x.Team.TeamPrimaryColor;--crest-b:@x.Team.TeamSecondaryColor" aria-hidden="true">@x.Team.TeamShortName</span>
+                        <span class="team-name">@x.Team.TeamName</span>
+                        <span class="form-leaders__pts">@x.Points <small>/ @x.Max</small></span>
+                        <span class="form-meter" aria-hidden="true"><span style="--w:@(percent)%"></span></span>
+                    </li>
+                }
+            </ol>
+        </section>
+
+        <section class="side-card note-card">
+            <h2 class="side-card__title">Sıralama notu</h2>
+            <p>Puan eşitliğinde averaj dikkate alınır. Averaj da eşitse atılan gol sayısına bakılır.</p>
+            <p>Son 5 maçta en sağdaki rozet en son oynanan maçtır.</p>
+        </section>
+
+    </div>
+</aside>
