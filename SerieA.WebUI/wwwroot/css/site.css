@@ -16,6 +16,7 @@
     --green: #1FC98A;
     --amber: #F2B53B;
     --red: #F2475C;
+    --draw: #6B7A98;
     --radius-lg: 20px;
     --radius-md: 14px;
     --radius-sm: 10px;
@@ -114,6 +115,29 @@ h1, h2, h3 {
         }
 
 /* ===== Alt bilgi ===== */
+
+/* ===== Takım rozeti (logo yer tutucu) ===== */
+.team-crest {
+    --size: 32px;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--crest-a) 0 70%, var(--crest-b) 70% 100%);
+    color: var(--crest-ink, #fff);
+    font-family: var(--font-display);
+    font-size: calc(var(--size) * .34);
+    font-weight: 700;
+    line-height: 1;
+    padding-bottom: calc(var(--size) * .12);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .16);
+}
+
+.team-crest--sm {
+    --size: 28px;
+}
 .site-footer {
     margin-top: 48px;
     padding: 20px 0;
