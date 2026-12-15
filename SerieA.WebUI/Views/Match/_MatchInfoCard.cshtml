@@ -1,0 +1,18 @@
+﻿@model MatchDetailViewModel
+@using System.Globalization
+@{
+    var tr = new CultureInfo("tr-TR");
+}
+
+<section class="panel" aria-labelledby="info-title">
+    <div class="panel__head"><h2 class="panel__title" id="info-title">Maç bilgileri</h2></div>
+    <dl class="info-list">
+        <div><dt>Lig</dt><dd>Serie A</dd></div>
+        <div><dt>Sezon</dt><dd>2026/27</dd></div>
+        <div><dt>Hafta</dt><dd>@Model.Week</dd></div>
+        <div><dt>Stadyum</dt><dd>@Model.Stadium</dd></div>
+        <div><dt>Tarih</dt><dd>@Model.MatchDate.ToString("d MMMM yyyy", tr)</dd></div>
+        <div><dt>Saat</dt><dd>@Model.MatchDate.ToString("HH:mm")</dd></div>
+        <div><dt>Durum</dt><dd>@Model.StatusText</dd></div>
+    </dl>
+</section>
