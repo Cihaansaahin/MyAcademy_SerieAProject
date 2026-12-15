@@ -1,0 +1,33 @@
+﻿@model FixturesViewModel
+@{
+    ViewData["Title"] = "Fikstür";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/fixtures.css" asp-append-version="true" />
+}
+
+<div class="fixtures-shell">
+
+    <partial name="_FixturesHero" model="Model" />
+
+    @* 4. parça: _WeekSelector (hafta seçici) *@
+    @* 5. parça: _WeekInfo (hafta bandı) *@
+
+    <div class="fixtures-body">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                @* 6. parça: haftanın maçları (_FixtureCard) *@
+            </div>
+
+            <aside class="col-lg-4" aria-label="Haftanın özeti ve öne çıkan maç">
+                <div class="side-stack">
+                    @* 7. parça: _WeeklySummary *@
+                    @* 8. parça: _FeaturedMatch *@
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <p class="page-note">Sayfadaki veriler demo amaçlıdır.</p>
+</div>
