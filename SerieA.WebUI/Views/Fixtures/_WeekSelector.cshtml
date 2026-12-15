@@ -1,0 +1,46 @@
+﻿@model FixturesViewModel
+@using System.Globalization
+@{
+    var tr = new CultureInfo("tr-TR");
+    string Range(WeekOption w) => $"{w.Start.ToString("d MMMM", tr)} – {w.End.ToString("d MMMM yyyy", tr)}";
+
+    // Seçili haftanın listedeki yeri → önceki / sonraki hafta
+    var index = Model.Weeks.FindIndex(w => w.Week == Model.Week);
+    var prev = index > 0 ? Model.Weeks[index - 1] : null;
+    var next = index >= 0 && index < Model.Weeks.Count - 1 ? Model.Weeks[index + 1] : null;
+}
+
+<nav class="week-nav" aria-label="Hafta seçici">
+    <a class="week-arrow" aria-label="Önceki hafta"
+       href="@(prev is null ? null : Url.Action("Index", new { week = prev.Week }))"
+       aria-disabled="@(prev is null ? "true" : null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+    </a>
+
+    <ul class="week-list">
+        @foreach (var w in Model.Weeks)
+        {
+            <li>
+                <a class="week-btn"
+                   href="@Url.Action("Index", new { week = w.Week })"
+                   aria-current="@(w.Week == Model.Week ? "page" : null)">
+                    <span class="week-btn__top">
+                        <span class="week-btn__title">@w.Week. Hafta</span>
+                        @if (w.Week == Model.CurrentWeek)
+                        {
+                            <span class="week-tag week-tag--current">Güncel</span>
+                        }
+                        <span class="week-tag week-tag--active">Aktif hafta</span>
+                    </span>
+                    <span class="week-btn__range">@Range(w)</span>
+                </a>
+            </li>
+        }
+    </ul>
+
+    <a class="week-arrow" aria-label="Sonraki hafta"
+       href="@(next is null ? null : Url.Action("Index", new { week = next.Week }))"
+       aria-disabled="@(next is null ? "true" : null)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </a>
+</nav>
