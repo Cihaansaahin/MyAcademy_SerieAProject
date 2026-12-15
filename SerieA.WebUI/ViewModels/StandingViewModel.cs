@@ -20,5 +20,14 @@
         public int GoalDifference { get; set; }
         public int Points { get; set; }
         public List<string> Form { get; set; } = [];
+        
+        // Bölge: 1-4 Şampiyonlar Ligi, 5-6 Avrupa, 18-20 düşme hattı
+        public string Zone => Position switch
+        {
+            <= 4 => "ucl",
+            <= 6 => "europe",
+            >= 18 => "rel",
+            _ => ""
+        };
     }
 }

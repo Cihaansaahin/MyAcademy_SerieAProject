@@ -1,0 +1,46 @@
+﻿@model List<StandingViewModel>
+@using System.Globalization
+@{
+    // Eksen: en düşük puanın 1 altı (%0) → en yüksek puanın 1 üstü (%100)
+    var start = Model.Select(t => t.Points).DefaultIfEmpty().Min() - 1;
+    var end = Model.Select(t => t.Points).DefaultIfEmpty().Max() + 1;
+    var span = Math.Max(end - start, 1);
+
+    // CSS için yüzde: Türkçe virgül değil, nokta olmalı (95.83%)
+    string X(int points) => ((points - start) * 100.0 / span).ToString("0.00", CultureInfo.InvariantCulture) + "%";
+
+    // Eksendeki 5'in katı sayılar: 5, 10, 15, 20, 25
+    var ticks = Enumerable.Range(start + 1, span - 1).Where(p => p % 5 == 0);
+}
+
+<section class="points-ladder" aria-labelledby="ladder-title">
+    <div class="ladder-head">
+        <h2 class="ladder-title" id="ladder-title">Puan dağılımı</h2>
+        <p class="ladder-hint">Tabloda görmek için bir takıma dokun</p>
+    </div>
+    <div class="ladder-scroll">
+        <div class="ladder-track">
+            <span class="ladder-axis" aria-hidden="true"></span>
+
+            @foreach (var p in ticks)
+            {
+                <span class="ladder-tick" style="--x:@X(p)">@p</span>
+            }
+
+            @foreach (var (t, i) in Model.Select((t, i) => (t, i)))
+            {
+                var stack = Model.Take(i).Count(o => o.Points == t.Points);
+
+                <button type="button"
+                        class="ladder-marker @(t.Zone == "" ? null : "zone-" + t.Zone)"
+                        style="--x:@X(t.Points);--stack:@stack;--i:@(Model.Count - 1 - i)"
+                        data-ladder-team="@t.TeamId"
+                        aria-pressed="false"
+                        aria-label="@t.TeamName, @t.Position. sıra, @t.Points puan"
+                        title="@t.TeamName: @t.Points puan">
+                    <span class="team-crest team-crest--sm" style="--crest-a:@t.TeamPrimaryColor;--crest-b:@t.TeamSecondaryColor" aria-hidden="true">@t.TeamShortName</span>
+                </button>
+            }
+        </div>
+    </div>
+</section>
