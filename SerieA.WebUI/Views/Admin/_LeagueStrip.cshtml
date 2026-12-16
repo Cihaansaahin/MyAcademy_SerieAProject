@@ -1,0 +1,31 @@
+﻿@model AdminTeamsViewModel
+@{
+    var all = Model.AllTeams;
+
+    var cityCount = all.Select(t => t.City).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+    var stadiumCount = all.Select(t => t.Stadium).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+
+    // Stadyumunu en az bir takımla paylaşan takımlar
+    var sharedTeams = all.GroupBy(t => t.Stadium, StringComparer.OrdinalIgnoreCase)
+                         .Where(g => g.Count() > 1)
+                         .Sum(g => g.Count());
+}
+
+<section class="league-strip" aria-label="Lig özeti">
+    <div class="strip-item strip-item--green">
+        <span class="strip-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+        <div><span class="strip-label">Takım</span><span class="strip-value">@all.Count <small>/ 20</small></span></div>
+    </div>
+    <div class="strip-item strip-item--blue">
+        <span class="strip-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg></span>
+        <div><span class="strip-label">Temsil edilen şehir</span><span class="strip-value">@cityCount</span></div>
+    </div>
+    <div class="strip-item strip-item--navy">
+        <span class="strip-icon"><svg class="icon" aria-hidden="true"><use href="#i-stadium" /></svg></span>
+        <div><span class="strip-label">Stadyum</span><span class="strip-value">@stadiumCount</span></div>
+    </div>
+    <div class="strip-item strip-item--red">
+        <span class="strip-icon"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg></span>
+        <div><span class="strip-label">Ortak stadyum kullanan</span><span class="strip-value">@sharedTeams <small>takım</small></span></div>
+    </div>
+</section>
