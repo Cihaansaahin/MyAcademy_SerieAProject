@@ -70,4 +70,16 @@
         form.addEventListener('input', updatePreview);
         updatePreview();
     }
+
+    /* ---------- Silme onayı (takım ve maç için ortak) ---------- */
+    const deleteModal = $('#delete-modal');
+    if (deleteModal) {
+        const form = $('form', deleteModal);
+        $$('[data-delete]').forEach((btn) => btn.addEventListener('click', () => {
+            form.action = btn.dataset.delete;
+            $('#delete-modal-title').textContent = btn.dataset.deleteTitle || 'Silme onayı';
+            $('[data-delete-text]', deleteModal).textContent = btn.dataset.deleteText || 'Bu kaydı silmek istediğinize emin misiniz?';
+            deleteModal.showModal();
+        }));
+    }
 })();

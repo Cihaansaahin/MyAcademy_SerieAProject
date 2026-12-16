@@ -613,7 +613,9 @@ img.team-crest { object-fit: contain; background: none; padding: 0; box-shadow: 
 .badge-a--Postponed { background: var(--amber-soft); color: var(--amber); }
 .score-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
 .score-fields[hidden] { display: none; }
-
+.toast-a--error .icon {
+    color: #FF8A98;
+}
 /* 13. Responsive */
 @media (max-width: 1100px) {
   .filter-bar { grid-template-columns: 1fr 1fr; }

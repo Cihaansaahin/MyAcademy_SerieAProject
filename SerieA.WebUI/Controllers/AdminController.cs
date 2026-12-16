@@ -47,7 +47,18 @@ public class AdminController(IHttpClientFactory httpClientFactory) : Controller
 
             await AddApiErrorsAsync(response);
         }
+
         return await TeamsWithFormAsync(form);
+    }
+
+    // POST /Admin/DeleteTeam/22
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteTeam(int id)
+    {
+        var response = await Api.DeleteAsync($"api/teams/{id}");
+        return response.IsSuccessStatusCode
+            ? RedirectWithToast("Takım silindi.", nameof(Teams))
+            : RedirectWithToast(await ReadApiMessageAsync(response), nameof(Teams), "error");
     }
 
     // Takım sayfasının modelini hazırlar
@@ -110,5 +121,22 @@ public class AdminController(IHttpClientFactory httpClientFactory) : Controller
         }
 
         ModelState.AddModelError(string.Empty, $"İşlem tamamlanamadı (HTTP {(int)response.StatusCode}).");
+    }
+
+
+    // API'nin hata cevabındaki "message" alanını okur (bildirimde göstermek için)
+    private static async Task<string> ReadApiMessageAsync(HttpResponseMessage response)
+    {
+        try
+        {
+            using var json = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
+            if (json.RootElement.TryGetProperty("message", out var msg) && msg.GetString() is string text)
+                return text;
+        }
+        catch (JsonException)
+        {
+            // JSON değilse aşağıdaki genel mesaja düşer
+        }
+        return $"İşlem tamamlanamadı (HTTP {(int)response.StatusCode}).";
     }
 }
