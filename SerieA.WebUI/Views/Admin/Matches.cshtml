@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Maç Yönetimi";
     ViewData["Crumb"] = "Maçlar";
+    ViewData["Teams"] = Model.Teams;   // Maç penceresindeki takım seçim kutuları için
 }
 
 <div class="page-head">
@@ -17,5 +18,5 @@
 
 <partial name="_MatchTable" model="Model" />
 
-@* 10.10: _CreateMatchModal (ekle / düzenle penceresi) *@
+<partial name="_CreateMatchModal" model="Model.Form" />
 <partial name="_DeleteModal" />

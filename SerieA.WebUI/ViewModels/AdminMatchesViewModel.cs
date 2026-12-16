@@ -12,4 +12,5 @@ public class AdminMatchesViewModel
     public string? Team { get; set; }
     public int? Week { get; set; }
     public string? Status { get; set; }
+    public MatchFormViewModel Form { get; set; } = new();     // Ekle / düzenle penceresindeki form
 }

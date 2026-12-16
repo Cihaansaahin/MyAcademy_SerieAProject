@@ -82,4 +82,56 @@
             deleteModal.showModal();
         }));
     }
+
+
+    /* ---------- Maç penceresi ---------- */
+    const matchModal = $('#match-modal');
+    if (matchModal) {
+        const form = $('form', matchModal);
+        const field = (name) => form.elements[name];
+        const scoreBox = $('[data-score-fields]', matchModal);
+        let autoStadium = '';   // En son otomatik yazılan stadyum
+
+        // Skor alanları sadece Canlı / Maç bitti durumunda görünür
+        const toggleScores = () => {
+            scoreBox.hidden = !['Live', 'Finished'].includes(field('Status').value);
+        };
+        const homeStadium = () => field('HomeTeamId').selectedOptions[0]?.dataset.stadium || '';
+
+        // Ev sahibi değişince: stadyum boşsa ya da elle değiştirilmemişse yeni ev sahibinin stadını yaz
+        field('HomeTeamId').addEventListener('change', () => {
+            if (!field('Stadium').value || field('Stadium').value === autoStadium) {
+                autoStadium = homeStadium();
+                field('Stadium').value = autoStadium;
+            }
+        });
+        field('Status').addEventListener('change', toggleScores);
+
+        function openMatchModal(values, isEdit) {
+            $$('.has-error', form).forEach((el) => el.classList.remove('has-error'));
+            $('[data-form-alert]', form).classList.remove('is-visible');
+
+            Object.entries(values).forEach(([name, value]) => { field(name).value = value ?? ''; });
+            autoStadium = homeStadium();
+            form.action = isEdit ? form.dataset.editAction : form.dataset.createAction;
+            $('#match-modal-title').textContent = isEdit ? 'Maçı Düzenle' : 'Yeni Maç Ekle';
+            toggleScores();
+            matchModal.showModal();
+        }
+
+        $('[data-open-create]')?.addEventListener('click', () => openMatchModal({
+            Id: '', Week: '', Status: 'NotStarted', HomeTeamId: '', AwayTeamId: '',
+            Date: '', Time: '', Stadium: '', HomeScore: '', AwayScore: ''
+        }, false));
+
+        $$('[data-edit]').forEach((btn) => btn.addEventListener('click', () => {
+            const d = btn.closest('tr').dataset;   // _MatchRow'daki data-... değerleri
+            openMatchModal({
+                Id: d.id, Week: d.week, Status: d.status, HomeTeamId: d.homeTeamId, AwayTeamId: d.awayTeamId,
+                Date: d.date, Time: d.time, Stadium: d.stadium, HomeScore: d.homeScore, AwayScore: d.awayScore
+            }, true);
+        }));
+
+        toggleScores();
+    }
 })();

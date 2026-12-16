@@ -1,0 +1,118 @@
+﻿@model MatchFormViewModel
+@{
+    var state = ViewData.ModelState;
+    string? Err(string key) => state[key]?.Errors.Count > 0 ? "has-error" : null;
+    string? Msg(string key) => state[key]?.Errors.FirstOrDefault()?.ErrorMessage;
+
+    var isEdit = Model.Id is not null;
+    var generalError = Msg(string.Empty);    // API iş kuralı hatası (ör. "Takımlardan biri 12. haftada zaten bir maç yapıyor.")
+    var teams = ViewData["Teams"] as List<TeamViewModel> ?? [];
+
+    var statuses = new[]
+    {
+        (Value: "NotStarted", Text: "Başlamadı"),
+        (Value: "Live", Text: "Canlı"),
+        (Value: "Finished", Text: "Maç bitti"),
+        (Value: "Postponed", Text: "Ertelendi")
+    };
+    var showScores = Model.Status is "Live" or "Finished";
+}
+
+<dialog class="modal-a" id="match-modal" aria-labelledby="match-modal-title" data-open-on-load="@(state.IsValid ? null : "true")">
+    <form method="post" novalidate
+          action="@Url.Action(isEdit ? "EditMatch" : "CreateMatch")"
+          data-create-action="@Url.Action("CreateMatch")"
+          data-edit-action="@Url.Action("EditMatch")">
+        @Html.AntiForgeryToken()
+
+        <div class="modal-head">
+            <h2 class="modal-title" id="match-modal-title">@(isEdit ? "Maçı Düzenle" : "Yeni Maç Ekle")</h2>
+            <button type="button" class="icon-btn" data-modal-close aria-label="Kapat"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></button>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-alert @(state.IsValid ? null : "is-visible")" data-form-alert role="alert">
+                @(generalError ?? "Lütfen işaretli alanları kontrol edin.")
+            </div>
+
+            <input type="hidden" asp-for="Id">
+            <div class="form-grid">
+                <div class="form-field @Err("Week")">
+                    <label class="field-label" for="m-week">Hafta <span class="req">*</span></label>
+                    <select class="select-a" id="m-week" asp-for="Week">
+                        <option value="">Hafta seçin</option>
+                        @for (var w = 1; w <= 38; w++)
+                        {
+                            <option value="@w">@w. Hafta</option>
+                        }
+                    </select>
+                    <p class="field-error">@Msg("Week")</p>
+                </div>
+                <div class="form-field">
+                    <label class="field-label" for="m-status">Maç Durumu</label>
+                    <select class="select-a" id="m-status" asp-for="Status">
+                        @foreach (var s in statuses)
+                        {
+                            <option value="@s.Value">@s.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-field @Err("HomeTeamId")">
+                    <label class="field-label" for="m-home">Ev Sahibi Takım <span class="req">*</span></label>
+                    <select class="select-a" id="m-home" asp-for="HomeTeamId">
+                        <option value="">Takım seçin</option>
+                        @foreach (var t in teams)
+                        {
+                            <option value="@t.Id" data-stadium="@t.Stadium">@t.Name</option>
+                        }
+                    </select>
+                    <p class="field-error">@Msg("HomeTeamId")</p>
+                </div>
+                <div class="form-field @Err("AwayTeamId")">
+                    <label class="field-label" for="m-away">Deplasman Takımı <span class="req">*</span></label>
+                    <select class="select-a" id="m-away" asp-for="AwayTeamId">
+                        <option value="">Takım seçin</option>
+                        @foreach (var t in teams)
+                        {
+                            <option value="@t.Id">@t.Name</option>
+                        }
+                    </select>
+                    <p class="field-error">@Msg("AwayTeamId")</p>
+                </div>
+                <div class="form-field @Err("Date")">
+                    <label class="field-label" for="m-date">Maç Tarihi <span class="req">*</span></label>
+                    <input class="input-a" id="m-date" asp-for="Date">
+                    <p class="field-error">@Msg("Date")</p>
+                </div>
+                <div class="form-field @Err("Time")">
+                    <label class="field-label" for="m-time">Maç Saati <span class="req">*</span></label>
+                    <input class="input-a" id="m-time" asp-for="Time">
+                    <p class="field-error">@Msg("Time")</p>
+                </div>
+                <div class="form-field span-2 @Err("Stadium")">
+                    <label class="field-label" for="m-stadium">Stadyum</label>
+                    <input class="input-a" id="m-stadium" asp-for="Stadium" maxlength="100" placeholder="Ev sahibi seçilince otomatik dolar" autocomplete="off">
+                    <p class="field-error">@Msg("Stadium")</p>
+                </div>
+                <div class="score-fields span-2" data-score-fields hidden="@(!showScores)">
+                    <div class="form-field @Err("HomeScore")">
+                        <label class="field-label" for="m-hs">Ev sahibi skoru <span class="req">*</span></label>
+                        <input class="input-a" id="m-hs" asp-for="HomeScore" min="0" max="20" inputmode="numeric">
+                        <p class="field-error">@Msg("HomeScore")</p>
+                    </div>
+                    <div class="form-field @Err("AwayScore")">
+                        <label class="field-label" for="m-as">Deplasman skoru <span class="req">*</span></label>
+                        <input class="input-a" id="m-as" asp-for="AwayScore" min="0" max="20" inputmode="numeric">
+                        <p class="field-error">@Msg("AwayScore")</p>
+                    </div>
+                </div>
+            </div>
+            <p class="field-hint" style="margin:14px 0 12px">Canlı veya Maç bitti seçildiğinde skor alanları açılır.</p>
+        </div>
+
+        <div class="modal-foot">
+            <button type="button" class="btn-a btn-a--secondary" data-modal-close>Vazgeç</button>
+            <button type="submit" class="btn-a btn-a--primary">Kaydet</button>
+        </div>
+    </form>
+</dialog>
