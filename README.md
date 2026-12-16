@@ -317,8 +317,8 @@ GET /api/matches/13
 
 ### 1. Projeyi klonla
 ```bash
-git clone https://github.com/Cihaansaahin/SerieA.git
-cd SerieA
+git clone https://github.com/Cihaansaahin/MyAcademy_SerieAProject.git
+cd MyAcademy_SerieAProject
 ```
 
 ### 2. Bağlantı adresini kontrol et
