@@ -1,0 +1,87 @@
+﻿@model TeamFormViewModel
+@{
+    // Sunucu doğrulamasında hata varsa: alanı kırmızı yap, mesajı yaz, pencereyi açık getir
+    var state = ViewData.ModelState;
+    string? Err(string key) => state[key]?.Errors.Count > 0 ? "has-error" : null;
+    string? Msg(string key) => state[key]?.Errors.FirstOrDefault()?.ErrorMessage;
+
+    var isEdit = Model.Id is not null;
+    var generalError = Msg(string.Empty);   // API'den gelen alan dışı hata (ör. 409 "Bu isimde takım zaten var")
+}
+
+<dialog class="modal-a" id="team-modal" aria-labelledby="team-modal-title" data-open-on-load="@(state.IsValid ? null : "true")">
+    <form method="post" novalidate
+          action="@Url.Action(isEdit ? "EditTeam" : "CreateTeam")"
+          data-create-action="@Url.Action("CreateTeam")"
+          data-edit-action="@Url.Action("EditTeam")">
+        @Html.AntiForgeryToken()
+
+        <div class="modal-head">
+            <h2 class="modal-title" id="team-modal-title">@(isEdit ? "Takımı Düzenle" : "Yeni Takım Ekle")</h2>
+            <button type="button" class="icon-btn" data-modal-close aria-label="Kapat"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></button>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-alert @(state.IsValid ? null : "is-visible")" data-form-alert role="alert">
+                @(generalError ?? "Lütfen işaretli alanları kontrol edin.")
+            </div>
+
+            <div class="crest-preview" aria-live="polite">
+                <span class="team-crest team-crest--lg" data-preview-crest aria-hidden="true">---</span>
+                <div>
+                    <span class="crest-preview__name" data-preview-name>Takım adı</span>
+                    <span class="crest-preview__meta" data-preview-meta>Şehir, stadyum</span>
+                </div>
+            </div>
+
+            <input type="hidden" asp-for="Id">
+            <div class="form-grid">
+                <div class="form-field @Err("Name")">
+                    <label class="field-label" for="t-name">Takım Adı <span class="req">*</span></label>
+                    <input class="input-a" id="t-name" asp-for="Name" maxlength="50" placeholder="Örn. Sampdoria" autocomplete="off">
+                    <p class="field-error">@Msg("Name")</p>
+                </div>
+                <div class="form-field @Err("ShortName")">
+                    <label class="field-label" for="t-short">Kısa Ad <span class="req">*</span></label>
+                    <input class="input-a code-input" id="t-short" asp-for="ShortName" maxlength="5" placeholder="SAM" autocomplete="off">
+                    <p class="field-hint">Tabloda ve rozette görünen 2-5 harfli kod</p>
+                    <p class="field-error">@Msg("ShortName")</p>
+                </div>
+                <div class="form-field @Err("City")">
+                    <label class="field-label" for="t-city">Şehir <span class="req">*</span></label>
+                    <input class="input-a" id="t-city" asp-for="City" maxlength="50" placeholder="Örn. Genova" autocomplete="off">
+                    <p class="field-error">@Msg("City")</p>
+                </div>
+                <div class="form-field @Err("Stadium")">
+                    <label class="field-label" for="t-stadium">Stadyum <span class="req">*</span></label>
+                    <input class="input-a" id="t-stadium" asp-for="Stadium" maxlength="100" placeholder="Örn. Stadio Luigi Ferraris" autocomplete="off">
+                    <p class="field-error">@Msg("Stadium")</p>
+                </div>
+                <div class="form-field span-2 @Err("LogoUrl")">
+                    <label class="field-label" for="t-logo">Logo URL</label>
+                    <input class="input-a" id="t-logo" asp-for="LogoUrl" maxlength="300" placeholder="İsteğe bağlı, https://..." autocomplete="off">
+                    <p class="field-error">@Msg("LogoUrl")</p>
+                </div>
+                <div class="form-field span-2 @(Err("PrimaryColor") ?? Err("SecondaryColor"))">
+                    <span class="field-label">Kulüp Renkleri <span class="req">*</span></span>
+                    <div class="color-row">
+                        <label class="color-input">
+                            <input type="color" asp-for="PrimaryColor" aria-label="Ana renk">
+                            <span>Ana renk <code data-color-a>@Model.PrimaryColor</code></span>
+                        </label>
+                        <label class="color-input">
+                            <input type="color" asp-for="SecondaryColor" aria-label="İkinci renk">
+                            <span>İkinci renk <code data-color-b>@Model.SecondaryColor</code></span>
+                        </label>
+                    </div>
+                    <p class="field-error">@(Msg("PrimaryColor") ?? Msg("SecondaryColor"))</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-foot">
+            <button type="button" class="btn-a btn-a--secondary" data-modal-close>Vazgeç</button>
+            <button type="submit" class="btn-a btn-a--primary">Kaydet</button>
+        </div>
+    </form>
+</dialog>
