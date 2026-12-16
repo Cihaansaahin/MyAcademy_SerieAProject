@@ -9,12 +9,14 @@ var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"]
 builder.Services.AddHttpClient("SerieAApi", client => client.BaseAddress = new Uri(apiBaseUrl));
 
 var app = builder.Build();
+// Hata sayfası:API kapalıysa anlaşılır mesaj
+app.UseExceptionHandler("/Home/Error");
 
-// Configure the HTTP request pipeline.
+// 404 gibi içeriksiz hata kodlarında da aynı sayfa gösterilsin
+app.UseStatusCodePagesWithReExecute("/Home/Error", "?code={0}");
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
