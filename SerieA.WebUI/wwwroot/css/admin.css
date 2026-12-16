@@ -1,11 +1,5 @@
 /* =============================================================
    Serie A Admin - admin.css
-   Kaynak: Admin_Paneli_1 (Takım Yönetimi) tasarımının tüm stilleri
-         + Admin_Paneli_2 (Maç Yönetimi) tasarımına özel kurallar (9b)
-   1 Tokens   2 Base + layout   3 Sidebar   4 Topbar
-   5 İtalya dokunuşları   6 Sayfa başlığı + butonlar   7 Lig şeridi
-   8 Filtre   9 Tablo   9b Maç tablosu + durum rozetleri + skor alanları
-   10 Rozetler + işlemler   11 Modal + form   12 Toast   13 Responsive
    Sadece _AdminLayout yükler; site.css admin sayfalarında YÜKLENMEZ.
    ============================================================= */
 

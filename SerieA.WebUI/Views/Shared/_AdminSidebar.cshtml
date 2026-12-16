@@ -1,0 +1,24 @@
+﻿@{
+    // Hangi sayfadayız? (Teams / Matches) → o link aktif görünür
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    string? Active(string name) => action == name ? "is-active" : null;
+    string? Current(string name) => action == name ? "page" : null;
+}
+
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Yönetim menüsü">
+    <a class="sidebar-brand" asp-controller="Admin" asp-action="Matches">
+        <span class="brand-mark" aria-hidden="true">SA</span>
+        <span class="brand-text">Serie A Admin</span>
+    </a>
+
+    <p class="sidebar-label">Yönetim</p>
+    <ul class="sidebar-nav">
+        <li><a class="sidebar-link @Active("Matches")" asp-controller="Admin" asp-action="Matches" aria-current="@Current("Matches")"><svg class="icon" aria-hidden="true"><use href="#i-ball" /></svg>Maçlar</a></li>
+        <li><a class="sidebar-link @Active("Teams")" asp-controller="Admin" asp-action="Teams" aria-current="@Current("Teams")"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>Takımlar</a></li>
+    </ul>
+
+    <div class="sidebar-foot">
+        <span class="sidebar-season">Sezon 2026/27</span>
+        <a class="sidebar-link" asp-controller="Standings" asp-action="Index"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg>Siteye dön</a>
+    </div>
+</aside>
