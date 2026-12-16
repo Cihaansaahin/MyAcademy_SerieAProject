@@ -25,7 +25,13 @@
     <td class="col-actions">
         <div class="row-actions">
             <button type="button" class="act-btn" data-edit title="Düzenle" aria-label="Düzenle: @Model.Name"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg></button>
-            <button type="button" class="act-btn act-btn--danger" title="Sil" aria-label="Sil: @Model.Name"
+            
+                <button type="button" class="act-btn act-btn--danger" title="Sil" aria-label="Sil: @Model.Name"
+                        data-delete="@Url.Action("DeleteTeam", new { id = Model.Id })"
+                        data-delete-title="Takımı sil"
+                        data-delete-text="@Model.Name takımı silinecek. Bu işlem geri alınamaz.">
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+                </button>
         </div>
     </td>
 </tr>

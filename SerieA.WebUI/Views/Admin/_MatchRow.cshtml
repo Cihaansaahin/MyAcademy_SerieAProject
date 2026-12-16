@@ -1,0 +1,49 @@
+﻿@model MatchViewModel
+@{
+    var title = $"{Model.HomeTeamName} - {Model.AwayTeamName}";
+}
+
+<tr data-id="@Model.Id"
+    data-home-team-id="@Model.HomeTeamId"
+    data-away-team-id="@Model.AwayTeamId"
+    data-week="@Model.Week"
+    data-date="@Model.MatchDate.ToString("yyyy-MM-dd")"
+    data-time="@Model.MatchDate.ToString("HH:mm")"
+    data-status="@Model.Status"
+    data-stadium="@Model.Stadium"
+    data-home-score="@Model.HomeScore"
+    data-away-score="@Model.AwayScore">
+    <td class="col-id"><span>@Model.Id</span></td>
+    <td class="week-cell">@Model.Week. Hafta</td>
+    <td>@Model.MatchDate.ToString("dd.MM.yyyy")</td>
+    <td>@Model.MatchDate.ToString("HH:mm")</td>
+    <td><span class="team"><span class="team-crest" style="--crest-a:@Model.HomeTeamPrimaryColor;--crest-b:@Model.HomeTeamSecondaryColor" aria-hidden="true"></span>@Model.HomeTeamName</span></td>
+    <td class="col-score">
+        @if (Model.HasScore)
+        {
+            <span class="score">@Model.HomeScore - @Model.AwayScore</span>
+        }
+        else
+        {
+            <span class="score score--empty">-</span>
+        }
+    </td>
+    <td><span class="team"><span class="team-crest" style="--crest-a:@Model.AwayTeamPrimaryColor;--crest-b:@Model.AwayTeamSecondaryColor" aria-hidden="true"></span>@Model.AwayTeamName</span></td>
+    <td><span class="badge-a badge-a--@Model.Status">@Model.StatusText</span></td>
+    <td class="col-actions">
+        <div class="row-actions">
+            <a class="act-btn" asp-controller="Match" asp-action="Detail" asp-route-id="@Model.Id" title="Detay" aria-label="Detay: @title">
+                <svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>
+            </a>
+            <button type="button" class="act-btn" data-edit title="Düzenle" aria-label="Düzenle: @title">
+                <svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg>
+            </button>
+            <button type="button" class="act-btn act-btn--danger" title="Sil" aria-label="Sil: @title"
+                    data-delete="@Url.Action("DeleteMatch", new { id = Model.Id })"
+                    data-delete-title="Maçı sil"
+                    data-delete-text="@title (@Model.Week. hafta) maçı silinecek. Gol, kart ve oyuncu değişikliği kayıtları da silinir. Bu işlem geri alınamaz.">
+                <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+            </button>
+        </div>
+    </td>
+</tr>

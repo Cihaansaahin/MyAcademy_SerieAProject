@@ -139,4 +139,41 @@ public class AdminController(IHttpClientFactory httpClientFactory) : Controller
         }
         return $"İşlem tamamlanamadı (HTTP {(int)response.StatusCode}).";
     }
+
+
+    // ===================== MAÇLAR =====================
+
+    // Geçerli durum değerleri (API'deki MatchStatus enum'u ile aynı)
+    private static readonly string[] Statuses = ["NotStarted", "Live", "Finished", "Postponed"];
+
+    // GET /Admin/Matches?team=inter&week=12&status=Finished
+    public async Task<IActionResult> Matches(string? team, int? week, string? status)
+        => View(await LoadMatchesPageAsync(team, week, status));
+
+    // Maç sayfasının modelini hazırlar (POST hatalarında da tekrar kullanılacak)
+    private async Task<AdminMatchesViewModel> LoadMatchesPageAsync(string? team, int? week, string? status)
+    {
+        // Filtreleri API adresine çevir: api/matches?week=12&status=Finished&team=inter
+        var filters = new List<string>();
+        if (week is not null) filters.Add($"week={week}");
+        if (status is not null && Statuses.Contains(status)) filters.Add($"status={status}");
+        if (!string.IsNullOrWhiteSpace(team)) filters.Add($"team={Uri.EscapeDataString(team.Trim())}");
+
+        var all = await Api.GetFromJsonAsync<List<MatchViewModel>>("api/matches") ?? [];
+        var matches = filters.Count == 0
+            ? all
+            : await Api.GetFromJsonAsync<List<MatchViewModel>>("api/matches?" + string.Join("&", filters)) ?? [];
+        var teams = await Api.GetFromJsonAsync<List<TeamViewModel>>("api/teams") ?? [];
+
+        return new AdminMatchesViewModel
+        {
+            Matches = matches,
+            TotalCount = all.Count,
+            Weeks = all.Select(m => m.Week).Distinct().Order().ToList(),
+            Teams = teams,
+            Team = team,
+            Week = week,
+            Status = status
+        };
+    }
 }
