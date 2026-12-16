@@ -1,0 +1,31 @@
+﻿@model TeamViewModel
+
+<tr data-id="@Model.Id"
+    data-name="@Model.Name"
+    data-short-name="@Model.ShortName"
+    data-city="@Model.City"
+    data-stadium="@Model.Stadium"
+    data-logo-url="@Model.LogoUrl"
+    data-primary-color="@Model.PrimaryColor"
+    data-secondary-color="@Model.SecondaryColor">
+    <td class="col-id">@Model.Id</td>
+    <td>
+        <div class="team-cell">
+            <span class="team-crest" style="--crest-a:@Model.PrimaryColor;--crest-b:@Model.SecondaryColor" aria-hidden="true">@Model.ShortName</span>
+            <div><span class="team-name">@Model.Name</span><span class="team-code">@Model.ShortName</span></div>
+        </div>
+    </td>
+    <td>@Model.City</td>
+    <td>@Model.Stadium</td>
+    <td>
+        <span class="swatches" title="@Model.PrimaryColor / @Model.SecondaryColor">
+            <span class="swatch" style="--c:@Model.PrimaryColor"></span><span class="swatch" style="--c:@Model.SecondaryColor"></span>
+        </span>
+    </td>
+    <td class="col-actions">
+        <div class="row-actions">
+            <button type="button" class="act-btn" data-edit title="Düzenle" aria-label="Düzenle: @Model.Name"><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg></button>
+            <button type="button" class="act-btn act-btn--danger" data-delete title="Sil" aria-label="Sil: @Model.Name"><svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg></button>
+        </div>
+    </td>
+</tr>
